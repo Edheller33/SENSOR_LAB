@@ -2,13 +2,6 @@
 
 PWA de sensores del teléfono con registro y exportación CSV, fichas, casos de uso y planes de lección STEM.
 
-## Publicar en GitHub Pages
-1. Crea un repositorio y sube todos los archivos a la raíz (sin carpetas).
-2. Settings → Pages → Deploy from a branch → main / root.
-3. Abre la URL https en el teléfono y usa "Instalar app" / "Añadir a pantalla de inicio".
-
-Al publicar cambios, sube el número de versión en `sw.js` (constante `C`) y en `core.js` (`VERSION`).
-
 ## Activar magnetómetro y sensor de luz (Chrome / Brave)
 `chrome://flags/#enable-generic-sensor-extra-classes` → Enabled → reiniciar.
 Es una función experimental: puede cambiar o desaparecer. Samsung Internet puede no ofrecerla.
@@ -31,9 +24,6 @@ Brave bloquea los sensores de movimiento por omisión: permítelos en la configu
 
 ## Privacidad
 Los datos se quedan en el teléfono. Única salida: el Barómetro, al pulsar "Consultar", envía la ubicación redondeada a 2 decimales a open-meteo.com. Borrar los datos del sitio borra las grabaciones: exporta lo importante.
-
-## Auditoría (marco PASEF v1.0 STABLE, sin modificarlo)
-Se aplicó el ciclo Comprender → Entregar usando el Documento Maestro disponible (índice y decisiones; no el texto íntegro de los Libros I–V). No se emite CDE ni índices constitucionales: falta la validación en el dispositivo real.
 
 Verificado en Chromium de escritorio con sensores simulados. Pendiente en el A34: sensores reales, flash, Compartir, Wake Lock, instalación y Samsung Internet.
 
