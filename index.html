@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#4caf50">
 <title>EAMR Sensor Lab</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAG5UlEQVR4Xu3dzW3kRhSF0ZbhhGYxCWithaLQyoBiETArJaEMlMAsnNJgQKBBNMlisd7ffa/uWRlwS00WPxarm7T89PL1eiMa9c/oDxL9xYBIhAGRCAMiEQZEIgyIRBgQiTAgEmFAJMKASIQBkQgDIhEGRCIMiEQYEIkwIBJhQCTCgEiEAZEIAyIRBkQiDIhEGBCJMCASYUAk8q/opwv5/7/fl/bmx6+fl15f1aQBXc1la/sb5kxqooDk0bStf/88MRUPyDqaI/PEVDOgqG523Tem5LRULSCodB4s21YsozoBIaezViyjCgFlSadkRrkDyphOsYyyBpQ9nTIZ5QuoUjoFMkp2L6xqPXfpdjDNDJRuZIfl+piWYwaap550U1GCgCasZ5Fix6EvYSlG0BT+5Qx3BmI9KS5noAGxnt37aIAQA2I97bv6UOACYj0NgIODFRDgAKFBGyKggNCGBhbUQKEEBDUo+HCGCyIgnOFIBGTQ4gMCGYiMEIYuOCCEIUgtfAAjAwrf+RpihzEyICogLKDY86aYwMGMCShwh6uKGtKAgKJ2tbyQgQ0IiCrxDijkLJmH//C6BuS/exNyHmTXgKgev4CczwxPb9/vb9/vnu/Y5jnUfgFVdU8HLSMfTy9frw7v5HlOuGnMOp/PH26bccTnDxFxBhrUqOd2O/m3lXgEVG/6adez6HmNKZ9h9wiomP4y+l+Zl3lAPudBOIRFz5bD4JsHVMx2Uvl8/ljquf/DWvlJyDYghzMAX2xD1ofANqAJYV7L7BgGZN2+v4e5ZPeatavwJGQYUDHbCI6ymGoSYkDjpgrliFVA9a5fl2zbqnoVswqomN1P78X2cQwD8hM7CRlhQFb6P6OlZhKQ+gJoedQm6gweft/+D24O1A/KAvqvtDYOQOwnoM53/3z+GI4vC5MZiOYBOgOdnrjLCzpnArKjPwPJr7Wn9dz1v3KY8C2gvhCSH5ot/YCEhAfMAae9NbiAjhwdNtNPZ/g1hwNaA53em1waij2oKtPP2/e7yu9BgD4DbQd6d+hjq2or08oulIB2Czga+tqHJBflgMbW+ZfqOaI+Can/wjXTX94wdoAalAPScjrHnL7AwvCbDv8gvuCAdj9DDQ931Gk9JtfWHgkOSCLX7e7hswJcZEDypY/d7e4a04ODgIAaz2ZcPU2vvl7C4r0KZAr0RaLFEYJi8XTHQ4L+Y+gXUPtsU9zzSt/z4gu4hG1J6pH8LIL2edVgehOwn19Ay4emzlsTsYYP6imt3O228Cq/gHZpDegD9fE12s4x6nsn4bcGulM/GLqLU//Dc2nR5r95bQEBpaNbvCT30yde/AVfwuygnaltPVt79L2rbt9XFQkodhCvGtha+bf2RooEtKvntLZeffdrbC1sPbebdkA+f9x618Bp3SPXrz2lfoC4iEa3nX6Mmh5T+RIW/gT+VXYPF9gpFZDw1BxYM0mc/tcByEufu1IBqRMWOWbpJkU9+ovovJynn8XRQ5UhGzNGfwZSX+dfsp0zhg9GyPRzROX5XYtDox8QXaUSRxQGlADUXPhgioBOr2KnL3BwVAlyPVZ/4u7Hr5/q/wVkP8nt7ruQw7a86VKz+gZYLIAm+hSGMMd0yrUkqnkJUz996UjNgC4Bv9kEziogoytuP8UvhAqwOxxWAdEk5gro9HZ3rgUsAsOA7KbNTqdL6dOeajA9EIYBZXTaHD2wDci0/U4PTST6QkiF9SGwDSjc7rfSjQdu6CrzgKzPgFP9V6X+V2bhMPjmAWHil4daPAJyOA/a6k0tPXyG3SMgBO2G5ixMhVNAPmfD2DxUsh63AXcKCMS2lZL1eHp6+Xp1e7/Ap8ym4jb9TPRAGRlxvYR5nhnTch5k14BuN+/dm41zPbyEkZT3DMRJyI7/9BM2A4Xsam1RQxowAy2idrikwMEMC4hqiAwo8LypJHYYIwPihUwutp6wRfRa+BDkhTB0wTMQF9TDEOqBmIHY0ACQeoAC4nqoH049WAGxoR5Q9cAFxIba0OpBDIgNHQGsBzQgNrSFWQ9uQGxoDbYeqz+yqWUZuJmfpEZOZwHxRWK6laMP/HpyBDTn5SxFPeiXsO06YIbLWZZ00lzCsiwnVeSqJ9MMdFd1ZZ0unUXW/2dqpYySppM7oEX2jFKnUyGgvBkVSKdOQLkyKpNOtYDwMyqWTs2A1hmB3AYp2c1d1k9hndYHz/NLyNrRrBUPaM06pnmimTSgo5gWV+enOXPZmmgGamMQYxI8zkHIGBCJMCASYUAkwoBIhAGRCAMiEQZEIgyIRBgQiTAgEmFAJMKASIQBkQgDIhEGRCIMiEQYEIkwIBJhQCTCgEiEAZEIAyIRBkQiDIhE/gAy2X7DjGL40AAAAABJRU5ErkJggg==">
 <style>
 :root{--bg:#1b1b1b;--card:#313131;--g:#4caf50;--gl:#81d98a;--tx:#e6e6e6;--mu:#a5a5a5;--sec:#e07a7f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -50,6 +49,9 @@ dialog::backdrop{background:#000a}
 a{color:var(--gl)}
 .full{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:30px}
 .stage{position:relative;touch-action:none}
+.ctl{display:flex;flex-direction:column;flex:1;min-width:104px;font-size:12px;color:var(--mu);gap:3px}
+.ctl select,.ctl input{width:100%;font-size:15px;color:var(--tx)}
+progress{accent-color:var(--g)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{border-bottom:1px solid #444;padding:5px;text-align:left}
 </style>
@@ -63,12 +65,1249 @@ td,th{border-bottom:1px solid #444;padding:5px;text-align:left}
 <button id="bSet" aria-label="Ajustes">⚙️</button>
 <button id="bFiles" aria-label="Datos guardados">📁</button>
 </header>
-<main id="main"><noscript>Esta aplicación requiere JavaScript.</noscript></main>
+<main id="main"><p id="boot-msg">La app no cargó. Ábrela con Chrome; este visor no ejecuta JavaScript.</p><noscript>Esta aplicación requiere JavaScript.</noscript></main>
 <div id="recinfo" hidden></div>
 <button id="rec" aria-label="Grabar" hidden>●</button>
 <dialog id="dlg"></dialog>
-<script src="core.js"></script>
-<script src="info.js"></script>
-<script src="tools.js"></script>
+<script>
+'use strict';
+const VERSION='1.1.0', G0=9.80665;
+const $=s=>document.querySelector(s);
+function h(tag,props,...kids){
+  const e=document.createElement(tag);
+  for(const [k,v] of Object.entries(props||{})){
+    if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
+    else if(k in e&&k!=='list')e[k]=v; else e.setAttribute(k,v);
+  }
+  e.append(...kids.flat().filter(x=>x!=null&&x!==false));
+  return e;
+}
+const fmt=(v,d=2)=>Number.isFinite(v)?v.toFixed(d):'—';
+const store={
+  get(k,d){try{const v=localStorage.getItem('sl.'+k);return v==null?d:JSON.parse(v)}catch{return d}},
+  set(k,v){try{localStorage.setItem('sl.'+k,JSON.stringify(v))}catch{}}
+};
+const settings=Object.assign({view:'graph',layout:'shared',axis:'all',time:'elapsed',line:2,rate:'ui',awake:true},store.get('settings',{}));
+const RATES={max:['Más rápida',60],game:['Juego',50],ui:['IU',15],normal:['Normal',5]};
+const calib=store.get('calib',{});
+const saveCalib=()=>store.set('calib',calib);
+
+/* ---------- Ciclo de vida: todo recurso abierto se libera al cambiar de vista ---------- */
+let cleanups=[], viewToken=0;
+const onLeave=fn=>cleanups.push(fn);
+function leave(){viewToken++;const c=cleanups;cleanups=[];c.reverse().forEach(f=>{try{f()}catch(e){console.warn(e)}})}
+function every(ms,fn){const id=setInterval(fn,ms);onLeave(()=>clearInterval(id))}
+function frame(fn){let id,run=true;const loop=t=>{if(!run)return;fn(t);id=requestAnimationFrame(loop)};id=requestAnimationFrame(loop);onLeave(()=>{run=false;cancelAnimationFrame(id)})}
+function listen(t,ev,fn,opt){t.addEventListener(ev,fn,opt);return ()=>t.removeEventListener(ev,fn,opt)}
+
+/* ---------- Audio y cámara compartidos ---------- */
+let actx=null;
+async function audioCtx(){actx=actx||new AudioContext();if(actx.state!=='running')await actx.resume();return actx}
+let mic=null;
+async function openMic(){
+  if(!mic)mic={n:0,p:(async()=>{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    const ctx=await audioCtx(), an=ctx.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=.5;
+    const src=ctx.createMediaStreamSource(stream);src.connect(an);
+    return {stream,ctx,an,src};
+  })()};
+  const m=mic;m.n++;
+  try{const r=await m.p;let done=false;
+    return {...r,close(){if(done)return;done=true;if(--m.n===0){r.src.disconnect();r.stream.getTracks().forEach(t=>t.stop());if(mic===m)mic=null}}};
+  }catch(e){if(mic===m)mic=null;throw e}
+}
+/* Abre la cámara; se cierra sola al salir de la vista, incluso si el permiso llega tarde. */
+async function openCam(video,facing='environment'){
+  const token=viewToken;
+  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:640},height:{ideal:480}}});
+  const close=()=>{stream.getTracks().forEach(t=>t.stop());video.srcObject=null};
+  if(token!==viewToken){close();throw new DOMException('Vista cerrada','AbortError')}
+  onLeave(close);
+  video.muted=true;video.playsInline=true;video.srcObject=stream;await video.play();
+  return {stream,track:stream.getVideoTracks()[0],close};
+}
+
+/* ---------- Fuentes de datos ---------- */
+/* Se pide el permiso si el navegador lo ofrece, pero no se bloquea: si no llegan datos, el aviso lo explica. */
+async function askSensor(E){try{await E?.requestPermission?.()}catch(e){console.info(e.message)}}
+function motion(pick){
+  return async emit=>{
+    if(!('DeviceMotionEvent' in window))throw Error('Este navegador no expone sensores de movimiento.');
+    await askSensor(DeviceMotionEvent);
+    return listen(window,'devicemotion',e=>{const v=pick(e);if(v&&v.every(Number.isFinite))emit(v)});
+  };
+}
+const xyz=a=>a&&a.x!=null?[a.x,a.y,a.z]:null;
+function generic(cls,read){
+  return async emit=>{
+    if(!(cls in window))throw Error(`El navegador no expone ${cls}. En Chrome o Brave activa chrome://flags/#enable-generic-sensor-extra-classes y reinicia.`);
+    const s=new window[cls]({frequency:RATES[settings.rate][1]});
+    await new Promise((ok,ko)=>{
+      const t=setTimeout(()=>{s.stop();ko(Error(cls+' no respondió.'))},3000);
+      s.onerror=e=>{clearTimeout(t);ko(Error(`${cls}: ${e.error.name}. ${e.error.message}`))};
+      s.onreading=()=>{clearTimeout(t);ok();emit(read(s))};
+      s.start();
+    });
+    return ()=>s.stop();
+  };
+}
+function orientation(emit){
+  const ev='ondeviceorientationabsolute' in window?'deviceorientationabsolute':'deviceorientation';
+  return listen(window,ev,e=>{
+    if(e.alpha==null)return;
+    const scr=screen.orientation?screen.orientation.angle:0;
+    emit([(360-e.alpha+scr)%360,e.beta,e.gamma],e.absolute===true);
+  });
+}
+function analyserSource(read){
+  return async emit=>{
+    const m=await openMic(), buf=new Float32Array(m.an.fftSize);
+    const id=setInterval(()=>{m.an.getFloatTimeDomainData(buf);const v=read(buf,m.ctx.sampleRate);if(v)emit(v)},Math.max(50,1000/RATES[settings.rate][1]));
+    return ()=>{clearInterval(id);m.close()};
+  };
+}
+const rms=b=>{let s=0;for(const x of b)s+=x*x;return Math.sqrt(s/b.length)};
+/* Autocorrelación normalizada (McLeod). Devuelve Hz o null. */
+function detectPitch(buf,sr,fmax=2000,fmin=50){
+  if(rms(buf)<.01)return null;
+  const N=Math.min(2048,buf.length>>1), max=Math.min(N-1,Math.floor(sr/fmin)), min=Math.floor(sr/fmax), d=new Float32Array(max+1);
+  for(let lag=0;lag<=max;lag++){let a=0,m=0;for(let i=0;i<N;i++){const x=buf[i],y=buf[i+lag];a+=x*y;m+=x*x+y*y}d[lag]=m?2*a/m:0}
+  let lag=1;while(lag<max&&d[lag]>0)lag++;
+  const peaks=[];
+  while(lag<max){while(lag<max&&d[lag]<=0)lag++;let best=lag;while(lag<max&&d[lag]>0){if(d[lag]>d[best])best=lag;lag++}if(best<max)peaks.push(best)}
+  if(!peaks.length)return null;
+  const top=Math.max(...peaks.map(p=>d[p]));if(top<.6)return null;
+  const p=peaks.find(p=>d[p]>=.9*top);
+  if(p<min)return null;
+  const a=d[p-1],b=d[p],c=d[p+1],den=a-2*b+c, shift=den?.5*(a-c)/den:0;
+  return sr/(p+shift);
+}
+const NOTES=['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'];
+function noteOf(f,a4=440){const m=Math.round(69+12*Math.log2(f/a4)),ref=a4*2**((m-69)/12);return {name:NOTES[(m%12+12)%12]+(Math.floor(m/12)-1),cents:Math.round(1200*Math.log2(f/ref)),ref}}
+
+const DEG=180/Math.PI;
+const SRC={
+  gforce:{name:'Fuerza G',unit:'g',ch:['x','y','z','total'],start:emit=>motion(e=>xyz(e.accelerationIncludingGravity))(v=>{const k=(calib.gforce||1)/G0,[x,y,z]=v.map(n=>n*k);emit([x,y,z,Math.hypot(x,y,z)])})},
+  linacc:{name:'Aceleración lineal',unit:'m/s²',ch:['x','y','z','total'],zero:true,total:true,start:motion(e=>xyz(e.acceleration))},
+  gyro:{name:'Giroscopio',unit:'rad/s',ch:['x','y','z','total'],zero:true,total:true,start:motion(e=>{const r=e.rotationRate;return r&&r.alpha!=null?[r.alpha/DEG,r.beta/DEG,r.gamma/DEG]:null})},
+  tilt:{name:'Inclinación',unit:'°',ch:['cabeceo','balanceo','en_pantalla'],start:emit=>motion(e=>xyz(e.accelerationIncludingGravity))(([x,y,z])=>emit([Math.atan2(y,Math.hypot(x,z))*DEG,Math.atan2(x,z)*DEG,Math.atan2(x,y)*DEG]))},
+  orient:{name:'Orientación',unit:'°',ch:['azimut','cabeceo','balanceo'],start:async emit=>{await askSensor(window.DeviceOrientationEvent);return orientation(emit)}},
+  mag:{name:'Magnetómetro',unit:'µT',ch:['x','y','z','total'],total:true,offset:true,start:generic('Magnetometer',s=>[s.x,s.y,s.z])},
+  light:{name:'Luz',unit:'lx',ch:['iluminancia'],start:generic('AmbientLightSensor',s=>[s.illuminance*(calib.light||1)])},
+  sound:{name:'Nivel sonoro',unit:'dB aprox.',ch:['nivel'],start:analyserSource(b=>[Math.max(0,20*Math.log10(rms(b)||1e-6)+(calib.sound??100))])},
+  pitch:{name:'Tono',unit:'Hz',ch:['frecuencia'],start:analyserSource((b,sr)=>{const f=detectPitch(b,sr);return f?[f]:null})},
+  gps:{name:'GPS',unit:'',ch:['latitud','longitud','altitud_m','velocidad_ms','rumbo_deg','precision_m'],start:async emit=>{
+    if(!navigator.geolocation)throw Error('Sin geolocalización.');
+    let ko,ok;const fail=new Promise((_,r)=>ko=r),first=new Promise(r=>ok=r);
+    const id=navigator.geolocation.watchPosition(p=>{const c=p.coords;emit([c.latitude,c.longitude,c.altitude??NaN,c.speed??NaN,c.heading??NaN,c.accuracy]);ok()},e=>{if(e.code===1)ko(Error('Permiso de ubicación denegado.'))},{enableHighAccuracy:true,maximumAge:0});
+    try{await Promise.race([first,fail,new Promise(r=>setTimeout(r,1500))])}catch(e){navigator.geolocation.clearWatch(id);throw e}
+    return ()=>navigator.geolocation.clearWatch(id);
+  }}
+};
+
+/* Abre una fuente con diezmado según la tasa elegida, calibración y medición de Hz reales. */
+async function openSource(id,cb,opts={}){
+  const s=SRC[id], token=viewToken, min=1000/(opts.hz||RATES[settings.rate][1])-4;
+  const gone=()=>new DOMException('Vista cerrada','AbortError');
+  let last=-1e9,n=0,t0=performance.now();
+  const st={hz:0,count:0,absolute:false,stop(){}};
+  const offVec=opts.vector?await motion(e=>xyz(e.accelerationIncludingGravity))(opts.vector):null;
+  if(offVec){if(token!==viewToken){offVec();throw gone()}onLeave(offVec)}
+  const stop=await s.start((raw,abs)=>{
+    const t=performance.now();if(id!=='gps'&&t-last<min)return;last=t;n++;st.count++;st.absolute=abs;
+    if(t-t0>=1000){st.hz=n*1000/(t-t0);n=0;t0=t}
+    let v=raw.slice(0,s.total?3:raw.length);
+    const off=calib[id+'Off'],mc=id==='mag'&&calib.magCal;
+    if(!opts.raw){if(mc)v=v.map((x,i)=>(x-mc.off[i])*mc.scale[i]);else if(off&&(s.zero||s.offset))v=v.map((x,i)=>x-(off[i]||0))}
+    if(s.total)v.push(Math.hypot(...v));
+    cb(v,t,st);
+  });
+  st.stop=stop;
+  if(token!==viewToken){stop();throw gone()}
+  onLeave(stop);
+  return st;
+}
+
+/* ---------- Gráfica ---------- */
+const COLORS=['#ff6b6b','#69db7c','#4dabf7','#ffd43b','#da77f2','#ff922b','#38d9a9','#e6e6e6'];
+function fit(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),ht=Math.round(r.height*d);if(c.width!==w||c.height!==ht){c.width=w;c.height=ht}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,r.width,r.height);return [g,r.width,r.height]}
+function extent(vals){let lo=Infinity,hi=-Infinity;for(const v of vals){if(!Number.isFinite(v))continue;if(v<lo)lo=v;if(v>hi)hi=v}if(lo===Infinity)return [0,1];if(hi-lo<1e-6){lo-=1;hi+=1}const p=(hi-lo)*.08;return [lo-p,hi+p]}
+const fmtAxis=(v,step)=>{if(step>0)return v.toFixed(Math.max(0,Math.min(3,Math.ceil(-Math.log10(step)))));return Math.abs(v)>=1000?v.toFixed(0):Math.abs(v)>=10?v.toFixed(1):v.toFixed(2)};
+/* series: [{label,color,pts:[[t,v]],right}] */
+function plot(canvas,series,{span=10000,xy=false,dots=false}={}){
+  const [g,w,ht]=fit(canvas);
+  const right=series.some(s=>s.right), L=46, R=right?46:8, T=20, B=xy?18:6;
+  const now=performance.now();
+  const [x0,x1]=xy?extent(series.flatMap(s=>s.pts.map(p=>p[0]))):[now-span,now];
+  const ey=side=>extent(series.filter(s=>!!s.right===side).flatMap(s=>s.pts.map(p=>p[1])));
+  const Y=[ey(false),ey(true)];
+  const px=x=>L+(x-x0)/(x1-x0)*(w-L-R), py=(y,r)=>{const [a,b]=Y[r?1:0];return ht-B-(y-a)/(b-a)*(ht-T-B)};
+  g.font='11px system-ui';g.strokeStyle='#333';g.fillStyle='#999';g.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=T+i*(ht-T-B)/4;g.beginPath();g.moveTo(L,y);g.lineTo(w-R,y);g.stroke();
+    g.fillText(fmtAxis(Y[0][1]-i*(Y[0][1]-Y[0][0])/4,(Y[0][1]-Y[0][0])/4),2,y+4);
+    if(right)g.fillText(fmtAxis(Y[1][1]-i*(Y[1][1]-Y[1][0])/4),w-R+4,y+4)}
+  if(xy){g.fillText(fmtAxis(x0),L,ht-4);g.fillText(fmtAxis(x1),w-R-34,ht-4)}
+  let lx=L;
+  for(const s of series){
+    g.strokeStyle=g.fillStyle=s.color;g.lineWidth=settings.line==1?1:settings.line==2?2:4;
+    g.fillText(s.label,lx,12);lx+=g.measureText(s.label).width+10;
+    g.save();g.beginPath();g.rect(L-4,T-4,w-L-R+8,ht-T-B+8);g.clip();g.beginPath();let pen=false;
+    for(const [t,v] of s.pts){if(!Number.isFinite(v)){pen=false;continue}const X=px(t),Yy=py(v,s.right);if(dots||s.dots){g.fillRect(X-3,Yy-3,6,6)}else if(pen)g.lineTo(X,Yy);else g.moveTo(X,Yy);pen=true}
+    g.stroke();g.restore();
+  }
+}
+
+/* ---------- CSV, almacenamiento, exportación ---------- */
+const pad=(n,l=2)=>String(n).padStart(l,'0');
+const stamp=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())}`;
+const clock=ms=>{const d=new Date(ms);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}.${pad(d.getMilliseconds(),3)}`};
+function cell(v){
+  if(typeof v==='number')return Number.isFinite(v)?String(+v.toFixed(7)):'';
+  let s=String(v??'');
+  if(/^[=+\-@\t\r]/.test(s)&&!/^-?\d+(\.\d+)?$/.test(s))s="'"+s; /* evita inyección de fórmulas */
+  return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+}
+const toCSV=(head,rows)=>[head,...rows].map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n';
+let dbp;
+function db(){return dbp||(dbp=new Promise((ok,ko)=>{const r=indexedDB.open('sensorlab',1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=()=>{dbp=null;ko(r.error)}}))}
+async function tx(mode,op){const d=await db();return new Promise((ok,ko)=>{const t=d.transaction('files',mode),rq=op(t.objectStore('files'));t.oncomplete=()=>ok(rq.result);t.onerror=t.onabort=()=>ko(t.error)})}
+const files={all:()=>tx('readonly',s=>s.getAll()),put:r=>tx('readwrite',s=>s.put(r)),del:id=>tx('readwrite',s=>s.delete(id))};
+function download(name,text,type='text/csv'){
+  const u=URL.createObjectURL(new Blob(['\ufeff'+text],{type:type+';charset=utf-8'}));
+  const a=h('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
+}
+async function share(name,text){
+  const file=new File(['\ufeff'+text],name,{type:'text/csv'});
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:name})}catch(e){if(e.name!=='AbortError'){download(name,text);toast('No se pudo compartir; se descargó el archivo.')}}}
+  else{download(name,text);toast('Compartir no disponible; se descargó el archivo.')}
+}
+async function saveFile(name,csv,rows){
+  const rec={name:`${name}_${stamp()}.csv`,csv,rows,created:Date.now()};
+  try{await files.put(rec);navigator.storage?.persist?.();toast(`Guardado: ${rows} filas (📁)`)}
+  catch(e){console.error(e);download(rec.name,csv);toast('Sin espacio local; se descargó el CSV.')}
+}
+function toast(msg){const t=h('div',{style:'position:fixed;left:12px;right:12px;bottom:100px;background:#000e;padding:12px;border-radius:10px;z-index:30;text-align:center',role:'status'},msg);(($('#dlg').open&&$('#dlg'))||document.body).append(t);setTimeout(()=>t.remove(),3500)}
+
+/* ---------- Grabador (botón rojo) ---------- */
+const MAX_ROWS=300000;
+const recorder={
+  cfg:null,active:false,rows:[],t0:0,w0:0,
+  /* cfg: {name, head, snapshot?()->filas para captura instantánea} */
+  arm(cfg){this.cfg=cfg;$('#rec').hidden=false;onLeave(()=>{this.stop();this.cfg=null;$('#rec').hidden=true})},
+  time(t){return settings.time==='clock'?clock(this.w0+(t-this.t0)):+((t-this.t0)/1000).toFixed(4)},
+  add(values,t=performance.now()){if(!this.active)return;this.rows.push([this.time(t),...values]);if(this.rows.length>=MAX_ROWS){toast('Límite de filas alcanzado');this.stop()}},
+  toggle(){
+    if(!this.cfg)return;
+    if(this.cfg.snapshot){const rows=this.cfg.snapshot();if(rows?.length)saveFile(this.cfg.name,toCSV(this.cfg.head,rows),rows.length);else toast('Aún no hay datos.');return}
+    if(this.active){this.stop();return}
+    this.active=true;this.rows=[];this.t0=performance.now();this.w0=Date.now();
+    this.head=[settings.time==='clock'?'hora':'tiempo_s',...this.cfg.head];
+    $('#rec').classList.add('on');$('#rec').textContent='■';$('#recinfo').hidden=false;$('#recinfo').textContent='● 0 s';
+    let ticks=0;this.timer=setInterval(()=>{$('#recinfo').textContent=`● ${((performance.now()-this.t0)/1000).toFixed(0)} s · ${this.rows.length} filas`;
+      /* borrador cada 10 s (60 s si es muy grande) por si el navegador se cierra */
+      if(++ticks%(this.rows.length>50000?240:40)===0&&this.rows.length)files.put({id:'draft',name:`${this.cfg.name}_${stamp()}.csv`,csv:toCSV(this.head,this.rows),rows:this.rows.length,created:Date.now()}).catch(()=>{})},250);
+  },
+  stop(){
+    if(!this.active)return;this.active=false;clearInterval(this.timer);
+    $('#rec').classList.remove('on');$('#rec').textContent='●';$('#recinfo').hidden=true;
+    if(this.rows.length)saveFile(this.cfg.name,toCSV(this.head,this.rows),this.rows.length).then(()=>files.del('draft')).catch(()=>{});else toast('Grabación sin datos.');
+    this.rows=[];
+  }
+};
+
+/* ---------- Pantalla encendida ---------- */
+let wake=null;
+async function keepAwake(){
+  try{if(settings.awake&&!wake&&document.visibilityState==='visible'){wake=await navigator.wakeLock?.request('screen');wake?.addEventListener('release',()=>wake=null)}else if(!settings.awake&&wake){await wake.release();wake=null}}catch{}
+}
+</script>
+<script>
+'use strict';
+/* Matemática pura (sin DOM): se prueba por separado. */
+const DSP=(()=>{
+  function fft(re,im){
+    const n=re.length;
+    for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+    for(let len=2;len<=n;len<<=1){const a=-2*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);
+      for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*cr-im[q]*ci,ti=re[q]*ci+im[q]*cr;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const c=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=c}}}
+  }
+  const COEF={rect:[1],hann:[.5,.5],hamming:[.54,.46],blackman:[.35875,.48829,.14128,.01168],flattop:[.21557895,.41663158,.277263158,.083578947,.006947368]};
+  const cache=new Map();
+  function window_(name,n){
+    const key=name+n;let w=cache.get(key);if(w)return w;
+    const c=COEF[name],v=new Float32Array(n);let s=0,s2=0;
+    for(let i=0;i<n;i++){let x=0;c.forEach((a,k)=>x+=(k%2?-a:a)*Math.cos(2*Math.PI*k*i/n));v[i]=x;s+=x;s2+=x*x}
+    w={v,s,s2};cache.set(key,w);return w;
+  }
+  /* Potencia por bin. Normalizada para que una senoidal de amplitud 1 dé 1 (0 dBFS) en su pico. */
+  function power(x,name){
+    const n=x.length,w=window_(name,n),re=new Float64Array(n),im=new Float64Array(n);
+    for(let i=0;i<n;i++)re[i]=x[i]*w.v[i];fft(re,im);
+    const p=new Float64Array(n/2),k=4/(w.s*w.s);
+    for(let i=0;i<n/2;i++)p[i]=(re[i]*re[i]+im[i]*im[i])*k*(i?1:.25);
+    return p;
+  }
+  const db=p=>10*Math.log10(p+1e-20);
+  /* Curvas de ponderación IEC 61672 (ganancia en potencia). */
+  function weight(type,f){
+    if(type==='Z')return 1;
+    const f2=f*f,c=(12194**2*f2)/((f2+20.6**2)*(f2+12194**2));
+    if(type==='C')return (c*10**(.062/20))**2;
+    const a=c*f2/Math.sqrt((f2+107.7**2)*(f2+737.9**2));
+    return (a*10**(2/20))**2;
+  }
+  /* Nivel RMS ponderado en dBFS (senoidal de amplitud 1 = -3.01 dB). */
+  function level(x,sr,type){
+    const n=x.length,w=window_('hann',n),re=new Float64Array(n),im=new Float64Array(n);
+    for(let i=0;i<n;i++)re[i]=x[i]*w.v[i];fft(re,im);
+    let s=0;for(let i=1;i<n/2;i++)s+=2*(re[i]*re[i]+im[i]*im[i])*weight(type,i*sr/n);
+    return db(s/(n*w.s2));
+  }
+  /* Picos con interpolación parabólica. */
+  function peaks(p,sr,n,count=5,floor=-90){
+    const c=[];for(let i=3;i<p.length-1;i++)if(p[i]>p[i-1]&&p[i]>=p[i+1]&&db(p[i])>floor)c.push(i);
+    c.sort((a,b)=>p[b]-p[a]);
+    const out=[];
+    for(const i of c){if(out.some(o=>Math.abs(o.i-i)<6))continue;const a=db(p[i-1]),b=db(p[i]),d=db(p[i+1]),den=a-2*b+d,s=den?.5*(a-d)/den:0;out.push({i,f:(i+s)*sr/n,db:b-.25*(a-d)*s});if(out.length===count)break}
+    return out;
+  }
+  /* Distorsión armónica: energía de armónicos 2..6 frente a la fundamental. */
+  function thd(p,sr,n,f0){
+    const at=f=>{const i=Math.round(f*n/sr);if(i+4>=p.length)return 0;let s=0;for(let k=i-4;k<=i+4;k++)s+=p[k];return s};
+    const h1=at(f0);let h=0;for(let k=2;k<=6;k++)h+=at(f0*k);return h1?Math.sqrt(h/h1)*100:NaN;
+  }
+  function solve(A,b){
+    const n=b.length,M=A.map((r,i)=>[...r,b[i]]);
+    for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];if(Math.abs(M[c][c])<1e-10)return null;
+      for(let r=0;r<n;r++){if(r===c)continue;const k=M[r][c]/M[c][c];for(let j=c;j<=n;j++)M[r][j]-=k*M[c][j]}}
+    return M.map((r,i)=>r[n]/r[i]);
+  }
+  function lsq(rows,y){const m=rows[0].length,A=Array.from({length:m},()=>Array(m).fill(0)),b=Array(m).fill(0);rows.forEach((r,k)=>{for(let i=0;i<m;i++){b[i]+=r[i]*y[k];for(let j=0;j<m;j++)A[i][j]+=r[i]*r[j]}});return solve(A,b)}
+  /* Calibración magnética: elipsoide alineado a ejes (sesgo fijo + escala por eje). */
+  function magFit(pts){
+    if(pts.length<30)return {error:'Muy pocas muestras.'};
+    const mean=[0,1,2].map(i=>pts.reduce((s,v)=>s+v[i],0)/pts.length);
+    const q=pts.map(v=>v.map((x,i)=>x-mean[i]));
+    const span=[0,1,2].map(i=>Math.max(...q.map(v=>v[i]))-Math.min(...q.map(v=>v[i])));
+    const top=Math.max(...span);
+    if(top<20||Math.min(...span)<top*.5)return {error:'Faltan orientaciones: gira el teléfono sobre los tres ejes.'};
+    /* |v-c|^2 = R^2  ->  |v|^2 = 2c·v + (R^2-|c|^2) */
+    const s=lsq(q.map(v=>[2*v[0],2*v[1],2*v[2],1]),q.map(v=>v[0]**2+v[1]**2+v[2]**2));
+    if(!s)return {error:'No se pudo ajustar.'};
+    let c=s.slice(0,3),R=Math.sqrt(s[3]+c[0]**2+c[1]**2+c[2]**2),scale=[1,1,1];
+    const u=q.map(v=>v.map(x=>x/R));
+    const e=lsq(u.map(v=>[v[0]**2,v[1]**2,v[2]**2,v[0],v[1],v[2]]),u.map(()=>1));
+    if(e&&e[0]>0&&e[1]>0&&e[2]>0){
+      const ce=[0,1,2].map(i=>-e[i+3]/(2*e[i])),G=1+[0,1,2].reduce((t,i)=>t+e[i]*ce[i]**2,0),ax=[0,1,2].map(i=>Math.sqrt(G/e[i])*R);
+      const r=Math.cbrt(ax[0]*ax[1]*ax[2]),sc=ax.map(a=>r/a);
+      if(sc.every(k=>k>.7&&k<1.4)){c=ce.map(x=>x*R);scale=sc;R=r}
+    }
+    const off=c.map((x,i)=>x+mean[i]);
+    const rms=Math.sqrt(pts.reduce((t,v)=>t+(Math.hypot(...v.map((x,i)=>(x-off[i])*scale[i]))-R)**2,0)/pts.length);
+    const oct=new Set(pts.map(v=>v.map((x,i)=>x>off[i]?1:0).join(''))).size;
+    if(oct<6)return {error:`Cobertura insuficiente (${oct}/8 zonas). Gira en más direcciones.`};
+    return {off,scale,radius:R,rms,coverage:oct};
+  }
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const unit=a=>{const n=Math.hypot(...a);return n?a.map(x=>x/n):null};
+  /* Rumbo compensado por inclinación e inclinación magnética. acc apunta hacia arriba en reposo. */
+  function heading(mag,acc){
+    const up=unit(acc),B=Math.hypot(...mag);if(!up||!B)return null;
+    const east=unit(cross(mag,up));if(!east)return null;
+    const north=cross(up,east),down=-(mag[0]*up[0]+mag[1]*up[1]+mag[2]*up[2]);
+    return {az:(Math.atan2(east[1],north[1])*180/Math.PI+360)%360,incl:Math.asin(Math.max(-1,Math.min(1,down/B)))*180/Math.PI,h:Math.sqrt(Math.max(0,B*B-down*down)),v:down};
+  }
+  function stats(a){const n=a.length;if(!n)return {mean:NaN,sd:NaN,min:NaN,max:NaN};let s=0,lo=Infinity,hi=-Infinity;for(const x of a){s+=x;lo=Math.min(lo,x);hi=Math.max(hi,x)}const m=s/n;return {mean:m,sd:Math.sqrt(a.reduce((t,x)=>t+(x-m)**2,0)/n),min:lo,max:hi}}
+  return {fft,window:window_,power,db,weight,level,peaks,thd,magFit,heading,stats};
+})();
+if(typeof module!=='undefined')module.exports=DSP;
+</script>
+<script>
+'use strict';
+/* Ficha por herramienta: p=principio, d=datos, u=casos de uso (I+D), l=lección, w=artículo de Wikipedia */
+const I=(p,d,u,nivel,obj,mat,pasos,preg,w)=>({p,d,u,l:{nivel,obj,mat,pasos,preg},w});
+const INFO={
+gforce:I('Un acelerómetro MEMS mide el desplazamiento de una masa microscópica suspendida por resortes de silicio. Mide la fuerza específica (Fn/m); dividida entre g da Fn/Fg. En reposo marca 1 g.','Fuerza G en x, y, z y magnitud total (g).',['Caracterizar golpes y vibraciones en transporte de paquetería.','Evaluar confort en elevadores y vehículos.','Validar el montaje de equipos sensibles.'],'Secundaria y bachillerato','Relacionar peso aparente con la segunda ley de Newton.','Teléfono, funda, un elevador.',['Coloca el teléfono plano en el piso del elevador y verifica que el total sea cercano a 1 g.','Graba un viaje de subida y otro de bajada.','Exporta el CSV y marca arranque, velocidad constante y frenado.'],['¿En qué tramos el peso aparente es mayor que el real?','Calcula la aceleración como (G−1)·9.81 m/s².'],'Fuerza_g'),
+linacc:I('El sistema combina acelerómetro y giroscopio para restar la gravedad y dejar solo la aceleración del movimiento. Es una estimación: conserva ruido y deriva.','Aceleración en x, y, z y magnitud (m/s²).',['Detectar pasos, caídas y gestos.','Análisis de vibración de máquinas de baja frecuencia.','Perfiles de arranque y frenado de vehículos.'],'Secundaria','Interpretar gráficas aceleración-tiempo.','Teléfono, mesa lisa, libro grande.',['Calibra con el teléfono inmóvil (⚙️).','Coloca el teléfono sobre el libro y empújalo una vez.','Graba y localiza la fase de impulso y la de fricción.'],['¿Por qué la aceleración cambia de signo?','Estima el coeficiente de fricción con μ = a/g.'],'Aceler%C3%B3metro'),
+gyro:I('Un giroscopio MEMS mide la fuerza de Coriolis sobre una estructura vibrante para obtener la velocidad angular.','Velocidad angular en x, y, z y magnitud (rad/s).',['Estabilización de cámaras y drones.','Análisis biomecánico de rotaciones en deporte.','Navegación inercial de corto plazo.'],'Bachillerato','Relacionar velocidad angular, periodo y aceleración centrípeta.','Silla giratoria o plato giratorio, funda firme.',['Sujeta el teléfono plano sobre la silla.','Gira a ritmo constante 20 s mientras grabas.','Mide el tiempo de 5 vueltas con cronómetro.'],['Compara ω medida con 2π/T.','¿Qué ocurre si el teléfono está inclinado?'],'Gir%C3%B3scopo'),
+clino:I('El cabeceo y balanceo se obtienen de la dirección de la gravedad en los ejes del teléfono; el azimut proviene de la fusión con la brújula.','Azimut, cabeceo y balanceo (°).',['Verificar pendientes en obra y accesibilidad.','Orientar paneles solares.','Geología: rumbo y echado aproximados.'],'Secundaria','Medir alturas por trigonometría.','Teléfono, cinta métrica, edificio o árbol.',['Aléjate una distancia d medida.','Apunta el borde superior del teléfono a la cima y lee el cabeceo θ.','Calcula h = d·tan θ + altura de tus ojos.'],['¿Cómo afecta 1° de error a distintas distancias?','Repite a dos distancias y compara.'],'Clin%C3%B3metro'),
+protractor:I('El ángulo en el plano de la pantalla se obtiene con atan2 de las componentes de la gravedad. El modo táctil mide el ángulo entre dos brazos sobre la pantalla.','Ángulo respecto a la vertical y la horizontal (°).',['Colocar cuadros y soportes.','Medir rango de movimiento articular (orientativo, no clínico).','Ensayos de planos inclinados.'],'Primaria alta y secundaria','Hallar el coeficiente de fricción estática.','Tabla, objetos de distintos materiales.',['Apoya el teléfono en el canto de la tabla.','Inclina lentamente hasta que el objeto resbale.','Anota el ángulo desde la horizontal.'],['Demuestra que μs = tan θ.','¿Depende θ de la masa?'],'Transportador'),
+motionviz:I('Representa en tiempo real el vector de aceleración como un punto con estela, para asociar movimiento y vector.','Posición del punto proporcional a la aceleración en x, y.',['Demostraciones de inercia.','Entrenamiento de movimientos suaves.'],'Primaria y secundaria','Visualizar dirección y magnitud de la aceleración.','Teléfono.',['Desplaza el teléfono en línea recta y detente.','Observa hacia dónde salta el punto al arrancar y al frenar.','Traza un círculo y observa el vector.'],['¿Por qué el vector apunta al centro en el giro?','¿Qué muestra a velocidad constante?'],'Aceleraci%C3%B3n'),
+video:I('La videometría convierte posiciones en píxeles a metros usando una referencia de longitud conocida; la velocidad sale de diferencias entre cuadros.','t, x, y (m), vx, vy (m/s).',['Biomecánica de lanzamientos.','Análisis de colisiones y proyectiles.','Cinemática sin contacto.'],'Bachillerato y universidad','Verificar el movimiento parabólico.','Pelota, regla de 1 m en el encuadre, teléfono fijo.',['Graba un lanzamiento con la cámara inmóvil y perpendicular al plano.','Carga el video, marca los dos extremos de la regla.','Marca la pelota cuadro a cuadro y exporta.'],['Ajusta y(t) a una parábola y estima g.','¿vx es constante? Explica.'],'Movimiento_parab%C3%B3lico'),
+soundmeter:I('El micrófono convierte presión en voltaje. Cada bloque se analiza por FFT y se pondera con las curvas A, C o Z (IEC 61672) antes de calcular el valor eficaz y el nivel equivalente Leq. Sin calibrar contra un sonómetro, el valor es relativo.','Nivel dB(A/C/Z), Leq, máximo, mínimo y pico en dBFS.',['Mapas de ruido comparativos.','Evaluar aislamiento acústico.','Monitoreo de aulas.'],'Secundaria','Comprender la escala logarítmica y la ley inversa del cuadrado.','Fuente de sonido constante, cinta métrica.',['Mide el ruido de fondo.','Registra el nivel a 0.5, 1, 2 y 4 m de la fuente.','Grafica los datos en Gráfico Manual.'],['¿Cuántos dB baja al duplicar la distancia? (ideal: 6).','¿Por qué se desvía en un salón cerrado?'],'Decibelio'),
+pitchdet:I('La frecuencia fundamental se estima por autocorrelación normalizada (30–4000 Hz) y se filtra con la mediana de cinco lecturas. La nota usa la referencia La4 ajustable.','Frecuencia (Hz), nota y desviación en cents.',['Afinación de instrumentos.','Análisis de voz y canto.','Control de calidad de piezas que resuenan.'],'Primaria a bachillerato','Relacionar frecuencia, longitud y nota.','Botellas con distintos niveles de agua.',['Sopla cada botella y registra la frecuencia.','Mide la columna de aire.','Grafica f contra 1/L.'],['Compara con f = v/4L.','¿Qué intervalo forma cada par de botellas?'],'Frecuencia_fundamental'),
+tonegen:I('Osciladores digitales generan tonos, pares de tonos (batidos), barridos logarítmicos y ruido blanco o rosa.','Frecuencia (Hz), modo, forma de onda y volumen.',['Probar altavoces y resonancias.','Ensayos de audición en aula (volumen bajo).','Fuente para experimentos de interferencia.'],'Secundaria','Observar pulsaciones e interferencia.','Dos teléfonos.',['Emite 440 Hz en uno y 444 Hz en otro.','Cuenta las pulsaciones por segundo.','Cambia la diferencia y repite.'],['¿La frecuencia de batido es |f1−f2|?','¿Cómo se usa para afinar?'],'Pulsaci%C3%B3n_(ac%C3%BAstica)'),
+scope:I('Muestra la señal del micrófono en el tiempo con disparo por cruce por cero. La amplitud es relativa (−1 a 1).','Forma de onda (tiempo, amplitud).',['Diagnóstico de señales de audio.','Visualizar saturación y ruido.'],'Secundaria','Identificar periodo, amplitud y timbre.','Instrumento, voz o Generador de Tono en otro teléfono.',['Silba una nota y congela la pantalla.','Mide el periodo entre picos en el CSV.','Compara voz, silbido e instrumento.'],['Calcula f = 1/T.','¿Qué hace distinto el timbre?'],'Osciloscopio'),
+spectrum:I('La FFT descompone la señal en frecuencias. La ventana reduce la fuga espectral: Flat top favorece la amplitud; Hann o Blackman-Harris, la separación de picos. La resolución es fs/N.','Espectro en dBFS, bandas de octava, picos, nota y THD aproximada.',['Detectar tonos parásitos en equipos.','Análisis de armónicos.','Mantenimiento predictivo orientativo.'],'Bachillerato y universidad','Reconocer series armónicas.','Instrumento o voz.',['Sostén una nota y congela el espectro.','Anota los primeros cinco picos.','Compara dos instrumentos.'],['¿Los picos son múltiplos enteros?','¿Cómo influye la resolución Δf = fs/N?'],'Transformada_r%C3%A1pida_de_Fourier'),
+spectrogram:I('Apila espectros sucesivos: tiempo, frecuencia e intensidad por color, en plano o en cascada 3D. N grande mejora la frecuencia; N pequeño, el tiempo.','Mapa tiempo-frecuencia, CSV del pico y CSV de la matriz completa.',['Bioacústica (cantos de aves).','Análisis de voz y producción musical.'],'Bachillerato','Leer señales que cambian en el tiempo.','Voz, silbidos, grabaciones de aves.',['Haz un silbido ascendente.','Pronuncia las vocales.','Compara patrones.'],['¿Qué distingue a cada vocal?','¿Cómo se ve un ruido frente a un tono?'],'Espectrograma'),
+light:I('Un fotodiodo convierte la luz en corriente. Si el navegador no expone el sensor de iluminancia, la app usa la luminancia media de la cámara, que es RELATIVA (0–100) porque la exposición automática la altera.','Iluminancia (lx) o luminancia relativa (%).',['Revisar iluminación de puestos de trabajo (orientativo).','Seguimiento de luz para cultivo interior.'],'Secundaria','Estudiar la atenuación de la luz.','Linterna, filtros o hojas de papel, cuarto oscuro.',['Fija teléfono y linterna.','Añade hojas de una en una y registra la lectura.','Grafica lectura contra número de hojas.'],['¿La caída parece exponencial?','¿Qué limita la medición con cámara?'],'Iluminancia'),
+colordet:I('La cámara registra intensidades rojo, verde y azul; se promedian dentro del recuadro y se expresan en HEX. El balance de blancos y la luz ambiente alteran el resultado.','R, G, B (0–255) y HEX.',['Colorimetría comparativa (tiras de pH).','Control visual de maduración.','Diseño y pintura.'],'Secundaria y química','Construir una curva color-concentración.','Vasos con colorante en distintas diluciones, fondo blanco.',['Ilumina de forma constante.','Mide cada vaso sin mover el teléfono.','Grafica el canal más sensible contra concentración.'],['¿Qué canal cambia más y por qué?','Estima una muestra desconocida.'],'Colorimetr%C3%ADa'),
+colorgen:I('La pantalla mezcla luz roja, verde y azul (síntesis aditiva).','Color HEX en pantalla completa.',['Fuente de luz de color para experimentos.','Revisión de píxeles de pantalla.'],'Primaria','Comprender la mezcla aditiva.','Objetos de colores, cuarto oscuro.',['Ilumina un objeto rojo con luz verde.','Prueba cada color.','Registra lo que se percibe.'],['¿Por qué un objeto se ve negro?','Diferencia mezcla aditiva y sustractiva.'],'S%C3%ADntesis_aditiva_de_color'),
+proximeter:I('El A34 usa proximidad virtual, no accesible desde la web. La app funciona como fotopuerta: detecta cuando un objeto oscurece la cámara. Resolución temporal limitada por los cuadros por segundo (≈33 ms a 30 fps).','Tiempos entre interrupciones o periodo (s).',['Cronometraje de péndulos y carritos.','Conteo de eventos periódicos.'],'Secundaria y bachillerato','Medir g con un péndulo.','Hilo, masa, cinta métrica, teléfono bajo el punto de reposo.',['Coloca el teléfono boca arriba con buena luz, cámara bajo la masa.','Usa modo péndulo y deja oscilar 20 periodos.','Cambia la longitud 5 veces.'],['Grafica T² contra L; la pendiente es 4π²/g.','¿Depende T de la masa o de la amplitud pequeña?'],'P%C3%A9ndulo'),
+strobe:I('Enciende y apaga el LED de la cámara a una frecuencia dada. Los navegadores limitan la precisión; úsalo como demostración, no como tacómetro.','Frecuencia nominal (Hz).',['Demostrar persistencia visual y aliasing.','Señalización.'],'Bachillerato','Entender el muestreo y el movimiento aparente.','Ventilador lento, cuarto en penumbra. Nadie con epilepsia fotosensible.',['Verifica que nadie sea fotosensible.','Ilumina un objeto giratorio lento.','Cambia la frecuencia y observa.'],['¿Cuándo parece detenido?','Relaciona con el aliasing.'],'Estroboscopio'),
+wifi:I('Los navegadores no exponen la señal Wi-Fi (RSSI). La app mide lo disponible: tipo de red estimado, ancho de banda estimado y latencia real hasta el servidor de la app.','Latencia (ms), bajada estimada (Mb/s).',['Comparar calidad de conexión por zonas.','Detectar puntos muertos.'],'Secundaria y tecnología','Mapear la calidad de red de un edificio.','Plano del lugar, Wi-Fi activa.',['Mide 30 s en cada punto del plano.','Calcula la mediana de latencia.','Colorea el plano.'],['¿Latencia y distancia se relacionan?','¿Qué diferencia latencia de ancho de banda?'],'Wifi'),
+compass:I('Con magnetómetro y acelerómetro la app calcula el rumbo compensado por inclinación; si no, usa la orientación del sistema. La declinación convierte norte magnético en verdadero.','Azimut magnético y verdadero, campo (µT) e inclinación magnética.',['Orientación en campo.','Orientación de edificios y antenas.'],'Primaria y secundaria','Distinguir norte magnético y geográfico.','Teléfono, imán, mapa.',['Aléjate de metales y sostén plano el teléfono.','Determina el rumbo de tres paredes.','Acerca un imán y observa.'],['¿Qué es la declinación magnética?','¿Cuánto desvía el imán a distintas distancias?'],'Br%C3%BAjula'),
+magnetometer:I('Sensores magnetorresistivos o Hall miden el campo en tres ejes. La calibración ajusta un elipsoide para corregir el sesgo fijo (hierro duro) y la escala por eje. El campo terrestre suele estar entre 25 y 65 µT.','Bx, By, Bz, |B|, componente horizontal, inclinación y ruido.',['Localizar metal ferroso y cableado (orientativo).','Caracterizar imanes.','Detectar interferencias en montajes.'],'Bachillerato','Estudiar cómo decae el campo de un dipolo.','Imán pequeño, regla.',['Calibra lejos de metales (⚙️).','Mide a 5, 7, 10, 15 y 20 cm.','Resta el campo de fondo.'],['¿Decae como 1/r³?','¿Por qué hay que restar el fondo?'],'Magnet%C3%B3metro'),
+magnaar:I('Superpone sobre la cámara la proyección del vector de campo medido en ejes del teléfono.','Vector B proyectado (µT).',['Visualizar líneas de campo de imanes.','Demostraciones de vectores 3D.'],'Secundaria y bachillerato','Interpretar un campo vectorial.','Imán, papel cuadriculado.',['Calibra sin el imán.','Recorre puntos alrededor del imán.','Dibuja el vector en cada punto.'],['¿Qué forma dibujan los vectores?','¿Dónde es más intenso?'],'Campo_magn%C3%A9tico'),
+barometer:I('El A34 no tiene barómetro. La app permite registrar lecturas manuales de un instrumento o consultar la presión superficial de un modelo meteorológico (Open-Meteo, CC BY 4.0) para tu ubicación: no es una medición local.','Presión (hPa) y altitud por atmósfera estándar.',['Seguimiento de tendencia meteorológica.','Estimación de presión de referencia.'],'Ciencias de la tierra','Relacionar presión, altitud y clima.','Conexión a internet, bitácora.',['Consulta la presión a la misma hora durante una semana.','Anota el tiempo observado.','Compara con la estación oficial.'],['¿Las caídas preceden a la lluvia?','¿Por qué Zapopan tiene menos presión que la costa?'],'Presi%C3%B3n_atmosf%C3%A9rica'),
+ruler:I('Convierte píxeles en longitud con un factor calibrado contra una tarjeta estándar ISO ID-1 (85.60 mm de ancho).','Distancia entre dos marcas (cm).',['Medir piezas pequeñas.','Escalar muestras biológicas.'],'Primaria','Medir con incertidumbre.','Tarjeta estándar, objetos pequeños.',['Calibra con la tarjeta.','Mide cada objeto cinco veces.','Calcula media y dispersión.'],['¿Qué fuente de error domina?','¿Cuántas cifras significativas reportas?'],'Incertidumbre_de_medici%C3%B3n'),
+gps:I('El receptor GNSS calcula la posición por tiempos de llegada de satélites (trilateración). El navegador no informa el número de satélites.','Latitud, longitud, altitud, velocidad, rumbo y precisión.',['Trazado de rutas y levantamientos básicos.','Estudios de movilidad.','Ciencia ciudadana con geoetiquetas.'],'Secundaria y geografía','Comparar distancia recorrida y desplazamiento.','Patio o parque abierto.',['Espera precisión menor de 15 m.','Graba una caminata en circuito.','Grafica longitud contra latitud.'],['¿Por qué distancia ≠ desplazamiento?','¿Cómo cambia la precisión junto a edificios?'],'Sistema_de_posicionamiento_global'),
+temp:I('La web no expone la temperatura de la batería. La app muestra nivel y estado de carga y permite registrar manualmente una temperatura leída en otra fuente.','Temperatura manual (°C), nivel de batería (%).',['Bitácora térmica durante carga o uso intensivo.'],'Tecnología','Analizar curvas de calentamiento.','Cargador, app o menú de diagnóstico que muestre temperatura.',['Registra temperatura y nivel cada 5 min al cargar.','Grafica ambas contra el tiempo.','Repite sin funda.'],['¿Cuándo se calienta más?','¿Por qué el calor degrada baterías de litio?'],'Bater%C3%ADa_de_ion_de_litio'),
+multi:I('Muestrea varias fuentes a la vez con una base de tiempo común (se conserva el último valor de cada una).','Una columna por canal elegido.',['Correlacionar movimiento, sonido y posición.','Registro de pruebas de campo.'],'Bachillerato y universidad','Buscar correlaciones entre variables.','Vehículo (opera un pasajero), soporte firme.',['Elige aceleración, sonido y GPS.','Graba un trayecto.','Cruza columnas en una hoja de cálculo.'],['¿El ruido crece con la velocidad?','¿Correlación implica causalidad?'],'Correlaci%C3%B3n'),
+dual:I('Grafica dos fuentes en la misma ventana de tiempo, cada una con su eje vertical.','Dos series sincronizadas.',['Comparar respuesta de dos magnitudes.'],'Bachillerato','Relacionar dos magnitudes en el tiempo.','Silla giratoria.',['Elige giroscopio y aceleración.','Gira con el teléfono lejos del eje.','Compara las curvas.'],['¿La aceleración crece con ω²?','¿Hay desfase?'],'Fuerza_centr%C3%ADpeta'),
+coaster:I('Registra fuerza G, aceleración lineal, giroscopio y altitud GPS. Sin barómetro, la altura es poco precisa.','Columnas sincronizadas de cada sensor.',['Análisis de atracciones y pistas.','Confort en vehículos.'],'Bachillerato','Aplicar conservación de la energía.','Autorización del parque y sujeción aprobada; nunca sostener en la mano.',['Asegura el teléfono según las reglas de la atracción.','Graba el recorrido.','Identifica colinas, curvas y frenado.'],['¿Dónde se siente ingravidez?','Estima la velocidad con v = √(2gΔh).'],'Monta%C3%B1a_rusa'),
+flight:I('Registrador de trayecto con GPS, fuerza G y giroscopio. En cabina presurizada y sin barómetro no obtiene presión; el GPS puede fallar lejos de la ventana.','Posición, altitud, velocidad, G y rotación.',['Estudiar despegue y aterrizaje.','Analizar turbulencia de forma orientativa.'],'Bachillerato','Analizar un vuelo como problema de cinemática.','Modo avión permitido por la tripulación, asiento de ventana.',['Inicia antes del rodaje.','Mantén el teléfono fijo.','Exporta y grafica altitud y velocidad.'],['¿Qué aceleración media tiene el despegue?','¿Qué longitud de pista se usó?'],'Cinem%C3%A1tica'),
+plotter:I('Grafica pares (x, y) capturados a mano y ajusta una recta por mínimos cuadrados.','Pares x,y; pendiente, ordenada y R².',['Análisis rápido de datos de laboratorio.'],'Secundaria','Linealizar datos experimentales.','Datos de cualquier experimento.',['Escribe un par x,y por línea.','Activa el ajuste.','Transforma variables si la curva no es recta.'],['¿Qué significa la pendiente?','¿Un R² alto garantiza el modelo?'],'M%C3%ADnimos_cuadrados'),
+play:I('Retos que usan los sensores para practicar control y percepción.','Puntuación local.',['Motivación y familiarización con sensores.'],'Todos','Aprender a controlar una variable medida.','Teléfono.',['Elige un reto.','Haz tres intentos.','Explica tu estrategia.'],['¿Qué variable controlaste?','¿Cuál es el ruido del sensor?'],'Gamificaci%C3%B3n')
+};
+</script>
+<script>
+'use strict';
+const main=$('#main'), dlg=$('#dlg');
+const add=(...e)=>{main.append(...e.flat().filter(Boolean));return e[0]};
+const note=t=>h('p',{className:'note'},t);
+const warn=t=>h('div',{className:'warn'},t);
+const btn=(t,fn,cls='')=>h('button',{className:'btn '+cls,type:'button',onclick:fn},t);
+const row=(...k)=>h('div',{className:'row'},...k);
+const select=(opts,val,fn)=>{const s=h('select',{onchange:()=>fn(s.value)},opts.map(([v,t])=>h('option',{value:v},t)));s.value=val;return s};
+const tiles=labels=>{const out=labels.map(()=>h('strong',null,'—'));return {el:h('div',{className:'vals'},labels.map((l,i)=>h('div',null,h('span',null,l),out[i]))),set:(i,v)=>out[i].textContent=v}};
+const fail=e=>{if(e.name==='AbortError')return;console.warn(e);add(warn('No disponible: '+(e.name==='NotAllowedError'?'permiso denegado. Actívalo en el candado de la barra de direcciones.':e.message)))};
+
+/* Sin eventos en 2.5 s: casi siempre es Brave o un permiso de sitio bloqueado. */
+function watchdog(st){const t=setTimeout(()=>{if(!st.count)add(warn('No llegan datos del sensor. En Brave: Ajustes → Privacidad y seguridad → Configuración de sitios → Sensores de movimiento → permitir. Revisa también el permiso del sitio.'))},2500);onLeave(()=>clearTimeout(t))}
+
+/* ---------- Vista genérica de sensor ---------- */
+async function sensorView(id,extra){
+  const s=SRC[id], buf=[], span=10000;
+  const show=tiles(s.ch), body=h('div'), rate=note('');
+  add(show.el,body,rate);
+  const pick=()=>{if(!s.total||settings.layout!=='shared'||settings.axis==='all')return s.ch.map((_,i)=>i);return [s.ch.indexOf(settings.axis)]};
+  let canvases=[];
+  const view=id==='gps'?'tiles':settings.view; /* GPS mezcla unidades: solo cifras y trayectoria */
+  if(view==='graph'){
+    canvases=(settings.layout==='shared'?[pick()]:s.ch.map((_,i)=>[i])).map(ix=>[h('canvas',{className:'chart'}),ix]);
+    body.append(...canvases.map(c=>c[0]));
+  }else if(view==='vector'){canvases=[[h('canvas',{style:'aspect-ratio:1'}),null]];body.append(canvases[0][0])}
+  else if(view==='digital')body.append(h('div',{className:'big'},'—'));
+  recorder.arm({name:id,head:s.ch.map(c=>`${c}${s.unit?' ('+s.unit+')':''}`)});
+  let last=null,max=1e-9;
+  try{
+    const st=await openSource(id,(v,t)=>{last=v;buf.push([t,v]);while(buf.length&&buf[0][0]<t-span)buf.shift();recorder.add(v,t);extra?.(v,t)});
+    watchdog(st);
+    frame(()=>{
+      if(!last)return;
+      last.forEach((v,i)=>show.set(i,fmt(v,id==='gps'?(i<2?5:1):3)));
+      if(view==='graph')for(const [c,ix] of canvases)plot(c,ix.map(i=>({label:s.ch[i],color:COLORS[i],pts:buf.map(([t,v])=>[t,v[i]])})),{span});
+      else if(view==='vector')max=vector(canvases[0][0],last,max,s.unit);
+      else if(view==='digital')body.firstChild.textContent=`${fmt(last.at(-1),3)} ${s.unit}`;
+    });
+    every(1000,()=>rate.textContent=`Tasa real: ${st.hz.toFixed(1)} Hz`);
+  }catch(e){fail(e)}
+}
+function vector(c,v,max,unit){
+  const [g,w,ht]=fit(c),cx=w/2,cy=ht/2,R=Math.min(cx,cy)-24,[x=0,y=0,z]=v;
+  max=Math.max(max,Math.hypot(x,y),Math.abs(z||0));
+  g.strokeStyle='#444';for(const f of [.5,1]){g.beginPath();g.arc(cx,cy,R*f,0,7);g.stroke()}
+  g.strokeStyle=g.fillStyle='#81d98a';g.lineWidth=4;const X=cx+x/max*R,Y=cy-y/max*R;g.beginPath();g.moveTo(cx,cy);g.lineTo(X,Y);g.stroke();g.beginPath();g.arc(X,Y,7,0,7);g.fill();
+  if(z!=null){g.fillStyle='#4dabf7';g.fillRect(w-18,cy,10,-z/max*R);g.fillText('z',w-16,ht-6)}
+  g.fillStyle='#999';g.fillText(`escala ${fmtAxis(max)} ${unit}`,8,14);
+  return max;
+}
+
+/* ---------- Cinemática ---------- */
+function clino(){
+  const t=tiles(['Azimut °','Balanceo °','Cabeceo °']),c=h('canvas',{style:'aspect-ratio:2'});add(t.el,c);
+  let o=[NaN,NaN,NaN],p=null;
+  recorder.arm({name:'clinometro',head:['azimut_deg','balanceo_deg','cabeceo_deg']});
+  openSource('orient',v=>o=v).catch(fail);
+  openSource('tilt',(v,now)=>{p=v;recorder.add([o[0],v[1],v[0]],now)}).then(watchdog).catch(fail);
+  frame(()=>{if(!p)return;t.set(0,fmt(o[0],1));t.set(1,fmt(p[1],1));t.set(2,fmt(p[0],1));
+    const [g,w,ht]=fit(c);g.translate(w/2,ht/2);g.rotate(p[1]/DEG);g.strokeStyle='#81d98a';g.lineWidth=4;const dy=Math.max(-ht/2,Math.min(ht/2,p[0]/45*ht/2));g.beginPath();g.moveTo(-w,dy);g.lineTo(w,dy);g.stroke()});
+}
+function protractor(){
+  const big=h('div',{className:'big'},'—'),sub=note(''),c=h('canvas',{style:'aspect-ratio:1;touch-action:none'});
+  let mode='sensor',zero=0,raw=0,arms=[0,90],drag=0;
+  const modeSel=select([['sensor','Sensor (teléfono vertical)'],['touch','Táctil (arrastra los brazos)']],mode,v=>mode=v);
+  add(row(modeSel,btn('Poner a cero',()=>zero=zero?0:raw)),big,sub,c);
+  recorder.arm({name:'transportador',head:['desde_vertical_deg','desde_horizontal_deg','entre_brazos_deg']});
+  openSource('tilt',v=>raw=v[2]).then(watchdog).catch(fail);
+  const move=e=>{if(mode!=='touch'||!e.buttons)return;const r=c.getBoundingClientRect(),a=Math.atan2(r.top+r.height/2-e.clientY,e.clientX-r.left-r.width/2)*DEG;arms[drag]=a};
+  c.onpointerdown=e=>{const r=c.getBoundingClientRect(),a=Math.atan2(r.top+r.height/2-e.clientY,e.clientX-r.left-r.width/2)*DEG;const d=x=>Math.abs(((a-x+540)%360)-180);drag=d(arms[0])<d(arms[1])?0:1;c.setPointerCapture(e.pointerId);move(e)};
+  c.onpointermove=move;
+  let n=0;
+  frame(()=>{
+    const [g,w,ht]=fit(c),R=Math.min(w,ht)/2-10;g.translate(w/2,ht/2);g.strokeStyle='#555';g.fillStyle='#999';g.beginPath();g.arc(0,0,R,0,7);g.stroke();
+    for(let a=0;a<360;a+=10){const r=a/DEG,l=a%30?6:12;g.beginPath();g.moveTo(R*Math.cos(r),R*Math.sin(r));g.lineTo((R-l)*Math.cos(r),(R-l)*Math.sin(r));g.stroke()}
+    const rel=((raw-zero+540)%360)-180;
+    const line=(deg,col)=>{g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.moveTo(0,0);g.lineTo(R*Math.cos(deg/DEG),-R*Math.sin(deg/DEG));g.stroke()};
+    let between=NaN;
+    if(mode==='sensor'){line(90,'#666');line(90+rel,'#81d98a');big.textContent=fmt(rel,1)+'°';sub.textContent=`Desde vertical ${fmt(Math.abs(rel),1)}° · desde horizontal ${fmt(90-Math.abs(rel),1)}°`}
+    else{line(arms[0],'#81d98a');line(arms[1],'#4dabf7');between=Math.abs(((arms[0]-arms[1]+540)%360)-180);big.textContent=fmt(between,1)+'°';sub.textContent='Ángulo entre brazos'}
+    if(++n%6===0)recorder.add(mode==='sensor'?[rel,90-Math.abs(rel),'']:['','',between]);
+  });
+}
+function motionviz(){
+  const c=h('canvas',{style:'aspect-ratio:1'}),trail=[];add(c,note('El punto muestra la aceleración lineal (x, y). Estela de 2 s.'));
+  recorder.arm({name:'visualizador',head:['ax','ay','az']});
+  openSource('linacc',(v,t)=>{trail.push([t,v[0],v[1]]);while(trail[0][0]<t-2000)trail.shift();recorder.add(v.slice(0,3),t)}).then(watchdog).catch(fail);
+  frame(()=>{const [g,w,ht]=fit(c);g.strokeStyle='#444';g.beginPath();g.moveTo(w/2,0);g.lineTo(w/2,ht);g.moveTo(0,ht/2);g.lineTo(w,ht/2);g.stroke();
+    trail.forEach(([,x,y],i)=>{g.fillStyle=`rgba(129,217,138,${(i+1)/trail.length})`;g.beginPath();g.arc(w/2+x*w/20,ht/2-y*ht/20,i===trail.length-1?14:4,0,7);g.fill()})});
+}
+function video(){
+  const v=h('video',{playsInline:true,muted:true}),c=h('canvas'),stage=h('div',{className:'stage'}),info=note('1) Elige un video. 2) Marca los dos extremos de la referencia. 3) Marca el objeto en cada cuadro.');
+  const len=h('input',{type:'number',value:'1',min:'0.001',step:'any'}),fps=h('input',{type:'number',value:'30',min:'1',max:'960'});
+  let url=null,ref=[],pts=[];
+  const file=h('input',{type:'file',accept:'video/*',onchange:()=>{if(!file.files[0])return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(file.files[0]);v.src=url;ref=[];pts=[]}});
+  onLeave(()=>{v.removeAttribute('src');if(url)URL.revokeObjectURL(url)});
+  const draw=()=>{if(!v.videoWidth)return;c.width=v.videoWidth;c.height=v.videoHeight;const g=c.getContext('2d'),r=Math.max(4,c.width/150);g.drawImage(v,0,0);g.fillStyle='#ffd43b';ref.forEach(p=>g.fillRect(p[0]-r,p[1]-r,2*r,2*r));g.fillStyle='#ff6b6b';pts.forEach(p=>{g.beginPath();g.arc(p.x,p.y,r,0,7);g.fill()});info.textContent=`t = ${v.currentTime.toFixed(3)} s · referencia ${ref.length}/2 · ${pts.length} puntos`};
+  const step=n=>{v.currentTime=Math.min(v.duration||0,Math.max(0,v.currentTime+n/Math.max(1,+fps.value||30)))};
+  v.onloadeddata=()=>{v.currentTime=.001};v.onseeked=draw;v.onerror=()=>toast('Formato de video no compatible.');
+  c.onclick=e=>{if(!v.videoWidth)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*c.width/r.width,y=(e.clientY-r.top)*c.height/r.height;if(ref.length<2){ref.push([x,y]);draw()}else{pts=pts.filter(p=>Math.abs(p.t-v.currentTime)>1e-4);pts.push({t:v.currentTime,x,y});draw();step(1)}};
+  v.hidden=true;stage.append(v,c);
+  add(row(file),row('Referencia (m)',len,'FPS',fps),stage,row(btn('◀ Cuadro',()=>step(-1)),btn('Cuadro ▶',()=>step(1)),btn('Deshacer',()=>{pts.length?pts.pop():ref.pop();draw()})),info);
+  recorder.arm({name:'video',head:['t_s','x_m','y_m','vx_ms','vy_ms'],snapshot:()=>{
+    if(ref.length<2||!pts.length||!(+len.value>0))return null;
+    const px=Math.hypot(ref[1][0]-ref[0][0],ref[1][1]-ref[0][1]);if(!px)return null;
+    const k=+len.value/px,s=[...pts].sort((a,b)=>a.t-b.t),o=s[0];
+    return s.map((p,i)=>{const q=s[i-1],dt=q?p.t-q.t:0;return [p.t-o.t,(p.x-o.x)*k,(o.y-p.y)*k,dt?(p.x-q.x)*k/dt:'',dt?(q.y-p.y)*k/dt:'']})}});
+  add(note('El botón rojo guarda el CSV de los puntos marcados.'));
+}
+
+/* ---------- Luz ---------- */
+function luminance(video,cv,rect){
+  const g=cv.getContext('2d',{willReadFrequently:true});cv.width=32;cv.height=32;
+  const [x,y,w,ht]=rect||[0,0,video.videoWidth,video.videoHeight];g.drawImage(video,x,y,w,ht,0,0,32,32);
+  const d=g.getImageData(0,0,32,32).data;let R=0,G=0,B=0;for(let i=0;i<d.length;i+=4){R+=d[i];G+=d[i+1];B+=d[i+2]}
+  const n=d.length/4;R/=n;G/=n;B/=n;return {R,G,B,Y:(.2126*R+.7152*G+.0722*B)/2.55};
+}
+async function lightView(){
+  if('AmbientLightSensor' in window){await sensorView('light');return}
+  const v=h('video'),big=h('div',{className:'big'},'—'),c=h('canvas',{className:'chart'}),buf=[],cv=document.createElement('canvas');
+  add(warn('El navegador no expone el sensor de luz (en Chrome: chrome://flags/#enable-generic-sensor-extra-classes). Modo cámara: valor RELATIVO, no lux.'),big,c,v);
+  recorder.arm({name:'luz_relativa',head:['luminancia_rel_pct']});
+  try{await openCam(v,'user');every(1000/RATES[settings.rate][1],()=>{if(!v.videoWidth)return;const Y=luminance(v,cv).Y,t=performance.now();buf.push([t,Y]);while(buf[0][0]<t-10000)buf.shift();big.textContent=Y.toFixed(1)+' %';recorder.add([Y],t);plot(c,[{label:'luminancia relativa',color:COLORS[3],pts:buf}])})}catch(e){fail(e)}
+}
+async function colordet(){
+  const v=h('video'),mark=h('div',{style:'position:absolute;width:40px;height:40px;border:2px solid #fff;box-shadow:0 0 0 1px #000;transform:translate(-50%,-50%);left:50%;top:50%;pointer-events:none'}),stage=h('div',{className:'stage'},v,mark),sw=h('div',{className:'card big'},'—'),sub=note('Toca la imagen para mover el recuadro.');
+  let pos=[.5,.5],cur=null;const cv=document.createElement('canvas');
+  stage.onclick=e=>{const r=v.getBoundingClientRect();pos=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];const s=stage.getBoundingClientRect();mark.style.left=e.clientX-s.left+'px';mark.style.top=e.clientY-s.top+'px'};
+  add(sw,stage,sub,row(btn('Copiar HEX',()=>cur&&navigator.clipboard?.writeText(cur).then(()=>toast('Copiado '+cur)).catch(()=>toast('No se pudo copiar.')))));
+  recorder.arm({name:'color',head:['R','G','B','HEX']});
+  try{await openCam(v);every(200,()=>{if(!v.videoWidth)return;const side=v.videoWidth*40/v.clientWidth,{R,G,B}=luminance(v,cv,[pos[0]*v.videoWidth-side/2,pos[1]*v.videoHeight-side/2,side,side]);
+    cur='#'+[R,G,B].map(n=>pad(Math.round(n).toString(16))).join('').toUpperCase();sw.textContent=cur;sw.style.background=cur;sw.style.color=(R*.3+G*.6+B*.1)>140?'#000':'#fff';recorder.add([Math.round(R),Math.round(G),Math.round(B),cur])})}catch(e){fail(e)}
+}
+function colorgen(){
+  const show=col=>{const d=h('div',{className:'full',style:'background:'+col},h('button',{className:'btn',style:'opacity:.6',onclick:()=>{d.remove();document.exitFullscreen?.().catch(()=>{})}},'Cerrar'));document.body.append(d);d.requestFullscreen?.().catch(()=>{});onLeave(()=>d.remove())};
+  const custom=h('input',{type:'color',value:'#ff8800'});
+  add(row([['R','#FF0000'],['G','#00FF00'],['B','#0000FF'],['Y','#FFFF00'],['C','#00FFFF'],['M','#FF00FF'],['Blanco','#FFFFFF']].map(([n,c])=>h('button',{className:'btn',style:`background:${c};color:#000;${n==='B'?'color:#fff':''}`,onclick:()=>show(c)},n))),row('Personalizado',custom,btn('Pantalla completa',()=>show(custom.value))),note('Sube el brillo del teléfono para mayor intensidad.'));
+}
+async function proximeter(){
+  const v=h('video'),big=h('div',{className:'big'},'—'),sub=note('Deja la imagen despejada unos segundos; luego interrumpe la luz con el objeto.'),tb=h('table'),cv=document.createElement('canvas');
+  let mode='timer',base=null,dark=false,hits=[],data=[],alive=true,th=35;
+  const reset=()=>{hits=[];data=[];base=null;dark=false;big.textContent='—';tb.replaceChildren()};
+  const sens=h('input',{type:'range',min:'10',max:'80',value:'35','aria-label':'Umbral',oninput:()=>th=+sens.value});
+  add(row(select([['timer','Temporizador (entre interrupciones)'],['pend','Péndulo (periodo)']],mode,m=>{mode=m;reset()}),btn('Reiniciar',reset),btn('Cambiar cámara',()=>flip())),big,sub,h('p',{className:'note'},'Caída de luz necesaria (%)'),sens,v,tb);
+  recorder.arm({name:'proximetro',head:['evento','t_s','intervalo_s'],snapshot:()=>data.slice()});
+  let cam=null,facing='user';
+  async function flip(){cam?.close();facing=facing==='user'?'environment':'user';base=null;try{cam=await openCam(v,facing)}catch(e){fail(e)}}
+  onLeave(()=>alive=false);
+  const tick=now=>{
+    if(!alive)return;
+    if(v.videoWidth&&v.readyState>1){
+      const Y=luminance(v,cv).Y;if(base===null)base=Y;
+      const isDark=Y<base*(1-th/100);
+      if(!isDark&&!dark)base=base*.95+Y*.05;
+      if(isDark&&!dark){
+        hits.push(now);const need=mode==='pend'?2:1,i=hits.length-1;
+        if(i>=need&&i%need===0){const dt=(now-hits[i-need])/1000;data.push([data.length+1,(now-hits[0])/1000,dt]);
+          const mean=data.reduce((a,r)=>a+r[2],0)/data.length;big.textContent=dt.toFixed(3)+' s';sub.textContent=`Promedio ${mean.toFixed(3)} s · n=${data.length}`;
+          tb.prepend(h('tr',null,h('td',null,'#'+data.length),h('td',null,dt.toFixed(3)+' s')))}
+      }
+      dark=isDark;
+    }
+    next();
+  };
+  const next=()=>v.requestVideoFrameCallback?v.requestVideoFrameCallback(tick):requestAnimationFrame(tick);
+  try{cam=await openCam(v,facing);next()}catch(e){fail(e)}
+}
+function strobe(){
+  const v=h('video');v.hidden=true;let cam=null,timer=null,f=4,run=0;
+  const out=h('div',{className:'big'},'4 Hz'),sl=h('input',{type:'range',min:'1',max:'10',step:'.5',value:'4','aria-label':'Frecuencia',oninput:()=>{f=+sl.value;out.textContent=f+' Hz'}});
+  const stop=()=>{run++;clearTimeout(timer);cam?.track.applyConstraints({advanced:[{torch:false}]}).catch(()=>{});cam?.close();cam=null;go.textContent='Encender';go.classList.remove('on')};
+  const go=btn('Encender',async()=>{
+    if(go.classList.contains('on'))return stop();
+    if(!confirm('Las luces intermitentes pueden provocar crisis en personas con epilepsia fotosensible. ¿Confirmas que no hay nadie susceptible presente?'))return;
+    go.classList.add('on');go.textContent='Apagar';const my=++run;
+    try{const c=await openCam(v);if(my!==run)return c.close();cam=c;if(!c.track.getCapabilities?.().torch){stop();add(warn('Este navegador no permite controlar el flash.'));return}
+      let on=false;const loop=async()=>{if(my!==run)return;on=!on;try{await c.track.applyConstraints({advanced:[{torch:on}]})}catch{return stop()}if(my===run)timer=setTimeout(loop,500/f)};loop();
+      setTimeout(()=>{if(my===run)stop()},60000);
+    }catch(e){stop();fail(e)}
+  });
+  onLeave(stop);
+  add(warn('Beta. Riesgo para personas fotosensibles. Se apaga solo a los 60 s.'),out,sl,row(go),v);
+}
+function wifi(){
+  const t=tiles(['Latencia ms','Bajada est. Mb/s','RTT est. ms','Red']),c=h('canvas',{className:'chart'}),buf=[];
+  add(warn('Los navegadores no permiten leer la intensidad Wi-Fi (dBm). Aquí se mide la calidad de la conexión.'),t.el,c);
+  recorder.arm({name:'red',head:['latencia_ms','bajada_est_Mbps','rtt_est_ms','tipo']});
+  let busy=false;
+  const ping=async()=>{if(busy||!c.isConnected)return;busy=true;const a=performance.now();let ms=NaN;
+    try{const r=await fetch('ping.txt?n='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(4000)});if(r.ok){await r.text();ms=performance.now()-a}}catch{}
+    busy=false;if(!c.isConnected)return;const n=navigator.connection||{},kind=navigator.onLine?(n.type||n.effectiveType||'en línea'):'sin conexión',now=performance.now();
+    t.set(0,fmt(ms,0));t.set(1,n.downlink??'—');t.set(2,n.rtt??'—');t.set(3,kind);
+    buf.push([now,ms]);while(buf[0][0]<now-60000)buf.shift();plot(c,[{label:'latencia ms',color:COLORS[2],pts:buf}],{span:60000});recorder.add([ms,n.downlink??'',n.rtt??'',kind],now)};
+  ping();every(1500,ping);
+}
+
+/* ---------- Otros ---------- */
+function manualLog(name,label,unit,extra=()=>[],extraHead=[]){
+  const inp=h('input',{type:'number',step:'any',placeholder:unit}),c=h('canvas',{className:'chart'}),buf=[],data=[];
+  const push=(val,src)=>{const t=Date.now();data.push([clock(t),val,src,...extra()]);buf.push([data.length,val]);plot(c,[{label:`${label} (${unit})`,color:COLORS[1],pts:buf,dots:true}],{xy:true})};
+  add(row(inp,btn('Añadir lectura',()=>{if(inp.value===''||!Number.isFinite(+inp.value))return toast('Escribe un número.');push(+inp.value,'manual');inp.value=''})),c);
+  recorder.arm({name,head:['hora',`${label}_${unit}`,'origen',...extraHead],snapshot:()=>data.slice()});
+  return push;
+}
+function barometer(){
+  const big=h('div',{className:'big'},'—'),sub=note('');
+  add(warn('Tu A34 no tiene barómetro. La consulta usa un modelo meteorológico y envía tu ubicación (redondeada) a open-meteo.com.'),big,sub);
+  let push;
+  const ask=btn('Consultar presión de mi zona',()=>{ask.disabled=true;sub.textContent='Consultando…';
+    const no=m=>{ask.disabled=false;sub.textContent=m};
+    navigator.geolocation.getCurrentPosition(async p=>{try{
+      const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude.toFixed(2)}&longitude=${p.coords.longitude.toFixed(2)}&current=surface_pressure,pressure_msl`,{signal:AbortSignal.timeout(8000)});
+      if(!r.ok)throw Error('HTTP '+r.status);const j=(await r.json()).current;if(!ask.isConnected)return;
+      const hPa=j.surface_pressure,alt=44330*(1-(hPa/j.pressure_msl)**(1/5.255));big.textContent=hPa.toFixed(1)+' hPa';sub.textContent=`Nivel del mar ${j.pressure_msl.toFixed(1)} hPa · altitud implícita ≈ ${alt.toFixed(0)} m · Datos: Open-Meteo`;push(hPa,'modelo Open-Meteo');ask.disabled=false;
+    }catch(e){no('Sin datos: '+e.message)}},()=>no('Ubicación no disponible.'),{timeout:10000})});
+  add(row(ask));push=manualLog('barometro','presion','hPa');
+}
+function temperature(){
+  const t=tiles(['Batería %','Cargando']);let level='',chg='';
+  add(warn('La web no puede leer la temperatura de la batería. Registra a mano la que muestre otra fuente.'),t.el);
+  navigator.getBattery?.().then(b=>{const u=()=>{level=Math.round(b.level*100);chg=b.charging?'sí':'no';t.set(0,level);t.set(1,chg)};u();onLeave(listen(b,'levelchange',u));onLeave(listen(b,'chargingchange',u))});
+  manualLog('temperatura','temperatura','C',()=>[level,chg],['bateria_pct','cargando']);
+}
+function ruler(){
+  const def=96/25.4*(160/96); /* punto de partida; requiere calibración */
+  let ppmm=calib.ppmm||def,a=1,b=5,drag=null;
+  const c=h('canvas',{style:'height:62vh;touch-action:none'}),out=h('div',{className:'big'},''),card=h('input',{type:'range',min:'150',max:'700',step:'1',value:String(Math.round(ppmm*85.6)),'aria-label':'Ancho de tarjeta'}),box=h('div',{style:'height:44px;background:#4dabf7;border-radius:8px;margin:8px 0;max-width:100%'}),panel=h('div',{hidden:true},note('Pon el lado largo de una tarjeta bancaria sobre la barra azul y ajusta hasta que coincidan.'),box,card);
+  card.oninput=()=>{const w=Math.min(+card.value,main.clientWidth-28);box.style.width=w+'px';ppmm=w/85.6;calib.ppmm=ppmm;saveCalib()};
+  add(out,row(btn('Calibrar con tarjeta',()=>{panel.hidden=!panel.hidden;box.style.width=ppmm*85.6+'px'})),panel,c);
+  if(!calib.ppmm)add(warn('Sin calibrar: las medidas son aproximadas.'));
+  recorder.arm({name:'regla',head:['distancia_cm'],snapshot:()=>[[Math.abs(b-a)]]});
+  const y=e=>Math.max(0,(e.clientY-c.getBoundingClientRect().top-10)/ppmm/10);
+  c.onpointerdown=e=>{const p=y(e);drag=Math.abs(p-a)<Math.abs(p-b)?'a':'b';c.setPointerCapture(e.pointerId)};
+  c.onpointermove=e=>{if(!e.buttons||!drag)return;drag==='a'?a=y(e):b=y(e)};
+  frame(()=>{const [g,w,ht]=fit(c);g.strokeStyle=g.fillStyle='#bbb';g.font='13px system-ui';
+    for(let mm=0;10+mm*ppmm<ht;mm++){const Y=10+mm*ppmm,l=mm%10===0?34:mm%5===0?24:14;g.beginPath();g.moveTo(0,Y);g.lineTo(l,Y);g.stroke();if(mm%10===0)g.fillText(mm/10,40,Y+4)}
+    for(const [p,col] of [[a,'#ff6b6b'],[b,'#81d98a']]){const Y=10+p*10*ppmm;g.fillStyle=col;g.fillRect(60,Y-1,w-60,2);g.beginPath();g.arc(w-30,Y,16,0,7);g.fill()}
+    out.textContent=Math.abs(b-a).toFixed(2)+' cm'});
+}
+async function gpsView(){
+  const path=h('canvas',{className:'chart'}),pts=[],dist=note('');
+  add(note('El navegador no informa el número de satélites. Rumbo y velocidad aparecen al desplazarte.'),dist,path);
+  let d=0,prev=null;
+  await sensorView('gps',v=>{const [la,lo,,,,acc]=v;if(acc>50)return;
+    if(prev){const R=6371000,dl=(la-prev[0])/DEG,dn=(lo-prev[1])/DEG,q=Math.sin(dl/2)**2+Math.cos(la/DEG)*Math.cos(prev[0]/DEG)*Math.sin(dn/2)**2,s=2*R*Math.asin(Math.sqrt(q));if(s<Math.max(3,acc/2))return;d+=s}
+    prev=[la,lo];pts.push([lo,la]);dist.textContent=`Distancia aproximada: ${d.toFixed(0)} m`;plot(path,[{label:'trayectoria (lon, lat)',color:COLORS[2],pts,dots:true}],{xy:true})});
+}
+
+/* ---------- Combinación ---------- */
+const COMBO=['gforce','linacc','gyro','orient','mag','light','sound','pitch','gps'];
+function combined(name,ids){
+  const latest={},status=h('div'),charts=h('div'),series={};
+  add(status,charts);
+  const head=ids.flatMap(id=>SRC[id].ch.map(c=>`${id}_${c}`));
+  recorder.arm({name,head});
+  for(const id of ids){
+    const t=tiles(SRC[id].ch),c=h('canvas',{className:'chart',style:'height:150px'});series[id]=[];
+    status.append(h('h3',null,SRC[id].name+(SRC[id].unit?` (${SRC[id].unit})`:'')),t.el,c);
+    openSource(id,(v,now)=>{latest[id]=v;const b=series[id];b.push([now,v]);while(b[0][0]<now-10000)b.shift()}).catch(e=>{if(e.name!=='AbortError')status.append(warn(`${SRC[id].name}: ${e.message}`))});
+    frame(()=>{const v=latest[id];if(!v)return;v.forEach((x,i)=>t.set(i,fmt(x,id==='gps'&&i<2?6:2)));plot(c,SRC[id].ch.map((n,i)=>({label:n,color:COLORS[i],pts:series[id].map(([tm,val])=>[tm,val[i]])})).filter((_,i)=>id!=='gps'||i===3))});
+  }
+  every(1000/RATES[settings.rate][1],()=>{if(!Object.keys(latest).length)return;recorder.add(ids.flatMap(id=>latest[id]||SRC[id].ch.map(()=>'')))});
+}
+function multi(){
+  const chosen=new Set(store.get('multi',['gforce','gyro']));
+  const box=h('div',{className:'card'},COMBO.map(id=>h('label',{className:'chk'},h('input',{type:'checkbox',checked:chosen.has(id),onchange:e=>{e.target.checked?chosen.add(id):chosen.delete(id);store.set('multi',[...chosen])}}),SRC[id].name)));
+  add(box,row(btn('Iniciar sensores',()=>{if(!chosen.size)return toast('Elige al menos uno.');box.nextSibling.remove();box.remove();combined('multiregistro',[...chosen])},'on')));
+}
+function dual(){
+  let [a,b]=store.get('dual',['gforce','gyro']);
+  const opts=COMBO.filter(i=>i!=='gps').map(i=>[i,SRC[i].name]),area=h('div');
+  let stops=[],gen=0;const A=[],B=[],c=h('canvas',{className:'chart',style:'height:320px'});
+  add(row(select(opts,a,v=>{a=v;start()}),select(opts,b,v=>{b=v;start()})),c,area);
+  const tot=id=>SRC[id].ch.length-1;
+  async function start(){
+    const my=++gen;stops.forEach(f=>f());stops=[];A.length=B.length=0;area.replaceChildren();store.set('dual',[a,b]);
+    recorder.stop();recorder.cfg={name:'dual',head:[`${a} (${SRC[a].unit})`,`${b} (${SRC[b].unit})`]};
+    const ia=a,ib=b;
+    for(const [id,buf] of [[ia,A],[ib,B]]){try{const st=await openSource(id,(v,t)=>{buf.push([t,v[tot(id)]]);while(buf[0][0]<t-10000)buf.shift()});if(my!==gen){st.stop();return}stops.push(st.stop)}catch(e){if(my===gen)area.append(warn(`${SRC[id].name}: ${e.message}`))}}
+  }
+  recorder.arm({name:'dual',head:[]});start();onLeave(()=>gen++);
+  frame(()=>plot(c,[{label:SRC[a].name+' →izq',color:COLORS[1],pts:A},{label:SRC[b].name+' →der',color:COLORS[2],pts:B,right:true}]));
+  every(1000/RATES[settings.rate][1],()=>{if(A.length||B.length)recorder.add([A.at(-1)?.[1]??'',B.at(-1)?.[1]??''])});
+}
+
+/* ---------- Gráfico manual ---------- */
+function plotter(){
+  const ta=h('textarea',{placeholder:'x,y — un par por línea\n1,2.1\n2,3.9\n3,6.2',value:store.get('plot','')}),c=h('canvas',{className:'chart',style:'height:300px'}),out=note('');
+  let pts=[],fitOn=true;
+  const draw=()=>{store.set('plot',ta.value);let bad=0;
+    pts=ta.value.split('\n').filter(l=>l.trim()).map(l=>{const p=l.trim().split(/[;\t]|,\s*|\s+/).filter(Boolean).map(Number);if(p.length!==2||!p.every(Number.isFinite)){bad++;return null}return p}).filter(Boolean).sort((a,b)=>a[0]-b[0]);
+    const s=[{label:'datos',color:COLORS[2],pts,dots:true}];out.textContent=bad?`${bad} línea(s) ignoradas. Usa punto decimal.`:'';
+    const n=pts.length;if(fitOn&&n>1){let sx=0,sy=0,sxx=0,sxy=0;for(const [x,y] of pts){sx+=x;sy+=y;sxx+=x*x;sxy+=x*y}const den=n*sxx-sx*sx;
+      if(den){const m=(n*sxy-sx*sy)/den,q=(sy-m*sx)/n,my=sy/n;let r=0,t=0;for(const [x,y] of pts){r+=(y-m*x-q)**2;t+=(y-my)**2}
+        s.push({label:'ajuste',color:COLORS[0],pts:[[pts[0][0],m*pts[0][0]+q],[pts[n-1][0],m*pts[n-1][0]+q]]});out.textContent+=` y = ${m.toPrecision(5)}·x ${q<0?'−':'+'} ${Math.abs(q).toPrecision(5)} · R² = ${t?(1-r/t).toFixed(4):'1'}`}}
+    if(n)plot(c,s,{xy:true});else fit(c)};
+  ta.oninput=draw;
+  add(ta,row(h('label',{className:'chk'},h('input',{type:'checkbox',checked:true,onchange:e=>{fitOn=e.target.checked;draw()}}),'Ajuste lineal')),out,c);
+  recorder.arm({name:'manual',head:['x','y'],snapshot:()=>pts});draw();
+}
+
+/* ---------- Juego ---------- */
+function play(){
+  const G=[
+    {id:'level',n:'Nivel perfecto',d:'Mantén el teléfono plano (±1.5°) durante 3 s.',src:'tilt',hold:3,ok:v=>Math.hypot(v[0],v[1])<1.5},
+    {id:'still',n:'Pulso de cirujano',d:'En la mano, sin moverlo, 8 s.',src:'linacc',hold:8,ok:v=>v[3]<.25},
+    {id:'a440',n:'Canta un La',d:'Sostén 440 Hz (±25 cents) 2 s. También vale en otra octava.',src:'pitch',hold:2,ok:v=>{const c=((1200*Math.log2(v[0]/440))%1200+1200)%1200;return Math.min(c,1200-c)<25}},
+    {id:'north',n:'Busca el norte',d:'Apunta a 0° (±5°) durante 2 s.',src:'orient',hold:2,ok:v=>v[0]<5||v[0]>355}];
+  const scores=store.get('scores',{});
+  const area=h('div');
+  add(G.map(g=>h('button',{className:'item',onclick:()=>start(g)},h('span',{className:'ic'},'🎮'),h('b',null,g.n,h('br'),h('small',null,g.d+(scores[g.id]?` Mejor: ${scores[g.id]} s`:''))))),area);
+  let gen=0,stopSrc=()=>{};
+  async function start(g){
+    const my=++gen;stopSrc();const big=h('div',{className:'big'},'0.0 s'),bar=h('progress',{max:g.hold,value:0,style:'width:100%'});area.replaceChildren(h('h3',null,g.n),note(g.d),big,bar);area.scrollIntoView();
+    const t0=performance.now();let since=null,done=false,lastT=0;
+    try{const st=await openSource(g.src,(v,t)=>{if(done||my!==gen)return;if(!g.ok(v)||t-lastT>700)since=null;lastT=t;if(g.ok(v)&&since===null)since=t;const held=since===null?0:(t-since)/1000;bar.value=held;big.textContent=held.toFixed(1)+' s';
+      if(held>=g.hold){done=true;const total=+((t-t0)/1000).toFixed(1);if(!scores[g.id]||total<scores[g.id]){scores[g.id]=total;store.set('scores',scores)}big.textContent=`¡Logrado en ${total} s!`;navigator.vibrate?.(200);st.stop()}});
+      if(my!==gen)return st.stop();stopSrc=st.stop}catch(e){fail(e)}
+  }
+  onLeave(()=>gen++);
+}
+
+/* ---------- Catálogo ---------- */
+const T=(id,name,icon,run,sensor)=>({id,name,icon,run,sensor});
+const L=name=>()=>window[name]();
+const CAT=[
+ ['Cinemática',[T('gforce','Medidor de Fuerza-G','🧭',()=>sensorView('gforce'),'acelerómetro (con gravedad)'),T('linacc','Acelerómetro Lineal','➡️',()=>sensorView('linacc'),'acelerómetro fusionado'),T('gyro','Giroscopio','🔄',()=>sensorView('gyro'),'giroscopio'),T('clino','Clinómetro','📐',clino,'orientación + acelerómetro'),T('protractor','Transportador','📏',protractor,'acelerómetro / táctil'),T('motionviz','Visualizador de Movimiento','⚫',motionviz,'acelerómetro'),T('video','Análisis de Video','🎞️',video,'archivo de video')]],
+ ['Acústica',[T('soundmeter','Medidor de Sonido','🔊',L('soundView'),'micrófono'),T('pitchdet','Detector de Tono','🎵',L('pitchView'),'micrófono'),T('tonegen','Generador de Tono','🔈',L('tonegen'),'altavoz'),T('scope','Osciloscopio','〰️',L('scopeView'),'micrófono'),T('spectrum','Analizador de Espectro','📊',L('spectrumView'),'micrófono'),T('spectrogram','Espectrograma','🌈',L('spectrogramView'),'micrófono')]],
+ ['Luz',[T('light','Sensor de Luz','☀️',lightView,'sensor de luz o cámara'),T('colordet','Detector de Color','💧',colordet,'cámara trasera'),T('colorgen','Generador de Color','🎨',colorgen,'pantalla'),T('proximeter','Proxímetro','⏱️',proximeter,'cámara (fotopuerta)'),T('strobe','Estroboscopio (beta)','⚡',strobe,'flash'),T('wifi','WiFi / Red','📶',wifi,'API de red')]],
+ ['Magnetismo',[T('compass','Brújula','🧭',L('compass'),'orientación absoluta'),T('magnetometer','Magnetómetro','🧲',L('magnetometerView'),'magnetómetro'),T('magnaar','Magna-AR','🧊',L('magnaar'),'magnetómetro + cámara')]],
+ ['Otros',[T('barometer','Barómetro','🌡️',barometer,'modelo en línea / manual'),T('ruler','Regla','📏',ruler,'pantalla táctil'),T('gps','GPS','📍',gpsView,'GNSS'),T('temp','Temperatura del Sistema','🔋',temperature,'manual + batería')]],
+ ['Combinación',[T('multi','Multi Registro','🔀',multi,'varios'),T('dual','Sensor Dual','➿',dual,'dos sensores'),T('coaster','Montaña Rusa','🎢',()=>combined('montana_rusa',['gforce','linacc','gyro','gps']),'G, aceleración, giro, GPS'),T('flight','Grabadora de avión','✈️',()=>combined('vuelo',['gps','gforce','gyro']),'GPS, G, giro')]],
+ ['Plotting',[T('plotter','Gráfico de Datos Manuales','📈',plotter,'captura manual')]],
+ ['Juego',[T('play','Play - Desafíos','🎮',play,'varios')]]
+];
+CAT.push(['Sistema',[T('diag','Diagnóstico del teléfono','🩺',L('diagnostics'),'APIs y permisos')]]);
+const TOOLS=Object.fromEntries(CAT.flatMap(c=>c[1]).map(t=>[t.id,t]));
+
+/* ---------- Diálogos ---------- */
+function openDlg(title,...kids){dlg.replaceChildren(row(h('h3',{style:'flex:1;margin:0'},title),btn('✕',()=>dlg.close())),...kids.flat().filter(Boolean));if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+const ul=(a,tag='ul')=>h(tag,null,a.map(x=>h('li',null,x)));
+function lessonText(t,i){const l=i.l;return `PLAN DE LECCIÓN — ${t.name}\nNivel: ${l.nivel}\nObjetivo: ${l.obj}\nMateriales: ${l.mat}\n\nProcedimiento:\n${l.pasos.map((p,n)=>`${n+1}. ${p}`).join('\n')}\n\nPreguntas de análisis:\n${l.preg.map(p=>'- '+p).join('\n')}\n\nEvaluación sugerida: datos en CSV (40%), análisis y respuestas (40%), discusión de errores (20%).\n`}
+function showInfo(id){
+  const t=TOOLS[id],i=INFO[id],l=i.l,link=(href,txt)=>h('li',null,h('a',{href,target:'_blank',rel:'noopener noreferrer'},txt));
+  openDlg(t.name,
+    h('p',null,h('b',null,'Fuente: '),t.sensor,h('br'),h('b',null,'Proveedor: '),'API web del navegador (el fabricante del chip no se expone).',h('br'),h('b',null,'Tasa elegida: '),`${RATES[settings.rate][0]} (hasta ${RATES[settings.rate][1]} Hz). La tasa real se muestra bajo la gráfica.`),
+    h('h3',null,'Datos'),h('p',null,i.d),h('h3',null,'Principio físico'),h('p',null,i.p),
+    h('h3',null,'Casos de uso en investigación y desarrollo'),ul(i.u),
+    h('h3',null,'Plan de lección STEM'),h('p',null,`${l.nivel} · ${l.obj}`),h('p',null,h('b',null,'Materiales: '),l.mat),ul(l.pasos,'ol'),h('p',null,h('b',null,'Preguntas:')),ul(l.preg),
+    row(btn('Descargar plan (.txt)',()=>download(`leccion_${id}.txt`,lessonText(t,i),'text/plain'))),
+    h('h3',null,'Recursos'),h('ul',null,link('https://es.wikipedia.org/wiki/'+i.w,'Artículo de referencia (Wikipedia)'),link('https://developer.mozilla.org/es/docs/Web/API','APIs web (MDN)')));
+}
+function showSettings(){
+  const opt=(label,key,opts)=>row(h('span',{style:'flex:1'},label),select(opts,String(settings[key]),v=>{settings[key]=key==='line'?+v:key==='awake'?v==='true':v;store.set('settings',settings);keepAwake();render();showSettings()}));
+  const id=current==='magnetometer'||current==='magnaar'?'mag':current;
+  const cal=[];
+  const sample=(src,secs,done)=>{const got=[];let stop=()=>{};toast(`Calibrando ${secs} s…`);openSource(src,v=>got.push(v)).then(st=>{stop=st.stop;setTimeout(()=>{stop();if(got.length<3)return toast('Sin datos suficientes.');done(got);saveCalib();toast('Calibración guardada')},secs*1000)}).catch(e=>toast(e.message))};
+  const mean=(a,i)=>a.reduce((s,v)=>s+v[i],0)/a.length;
+  if(id==='linacc'||id==='gyro')cal.push(note('Deja el teléfono inmóvil.'),btn('Poner a cero',()=>{delete calib[id+'Off'];sample(id,2,g=>calib[id+'Off']=[0,1,2].map(i=>mean(g,i)))}));
+  if(id==='mag')cal.push(note(calib.magCal?'Calibración activa.':'Sin calibrar.'),btn('Calibrar magnetómetro',magCalibrate));
+  if(id==='gforce')cal.push(note('Teléfono inmóvil: ajusta el total a 1 g.'),btn('Calibrar a 1 g',()=>{delete calib.gforce;sample('gforce',2,g=>calib.gforce=1/mean(g,3))}));
+  const offset=(label,key,def)=>{const i=h('input',{type:'number',step:'any',value:String(calib[key]??def)});cal.push(row(h('span',{style:'flex:1'},label),i,btn('Guardar',()=>{const v=+i.value;if(!Number.isFinite(v))return toast('Valor no válido');calib[key]=v;saveCalib();toast('Guardado')})))};
+  if(id==='soundmeter')offset('Desplazamiento dB','sound',100);
+  if(id==='light')offset('Factor de lux','light',1);
+  openDlg('Ajustes',
+    opt('Visualización de datos','view',[['graph','Gráfica'],['digital','Digital'],['vector','Vectorial']]),
+    opt('Gráficos multidimensionales','layout',[['shared','Uno compartido'],['multi','Individuales']]),
+    opt('Eje mostrado','axis',[['all','Todos'],['total','Total'],['x','x'],['y','y'],['z','z']]),
+    opt('Marca de tiempo CSV','time',[['elapsed','Transcurrido'],['clock','Hora del reloj']]),
+    opt('Ancho de línea','line',[['1','Delgada'],['2','Media'],['3','Gruesa']]),
+    opt('Tasa de recopilación','rate',Object.entries(RATES).map(([k,[n,f]])=>[k,`${n} (≤${f} Hz)`])),
+    opt('Mantener pantalla encendida','awake',[['true','Sí'],['false','No']]),
+    cal.length?[h('h3',null,'Calibrar'),...cal,row(btn('Borrar calibración',()=>{['linaccOff','gyroOff','magOff','magCal','gforce','sound','light'].forEach(k=>delete calib[k]);saveCalib();toast('Calibración borrada')}))]:note('Abre un sensor compatible para calibrarlo.'),
+    note(`Versión ${VERSION}. Vista y eje aplican a las pantallas de un solo sensor.`));
+}
+
+/* ---------- Carpeta ---------- */
+async function filesView(){
+  let list;try{list=(await files.all()).filter(f=>f.id!=='draft')}catch(e){return fail(e)}
+  if(current!=='files')return;
+  if(!list.length){add(note('Aún no hay datos guardados. Graba con el botón rojo.'));return}
+  list.sort((a,b)=>b.created-a.created);
+  add(list.map(f=>h('div',{className:'card'},h('div',{style:'overflow-wrap:anywhere'},f.name),note(`${f.rows} filas · ${(f.csv.length/1024).toFixed(1)} KB`),row(
+    btn('Compartir',()=>share(f.name,f.csv)),btn('Descargar',()=>download(f.name,f.csv)),
+    btn('Ver',()=>openDlg(f.name,h('pre',{style:'overflow:auto;font-size:12px'},f.csv.split('\r\n').slice(0,100).join('\n')))),
+    btn('Renombrar',async()=>{const n=prompt('Nuevo nombre',f.name.replace(/\.csv$/,''))?.replace(/[\\/:*?"<>|]/g,'').trim();if(n){await files.put({...f,name:n+'.csv'});render()}}),
+    btn('Borrar',async()=>{if(confirm('¿Borrar '+f.name+'?')){await files.del(f.id);render()}})))));
+  add(note('Compartir abre el menú de Android (Gmail, Drive, Dropbox, etc.).'));
+}
+
+/* ---------- Navegación ---------- */
+let current='';
+function home(filter=''){
+  const list=h('div'),norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+  const draw=q=>list.replaceChildren(...CAT.flatMap(([cat,ts])=>{const m=ts.filter(t=>norm(t.name+' '+cat).includes(norm(q)));return m.length?[h('h2',null,cat),...m.map(t=>h('button',{className:'item',onclick:()=>location.hash=t.id},h('span',{className:'ic'},t.icon),h('b',null,t.name),h('span',null,'›')))]:[]}));
+  const q=h('input',{type:'search',placeholder:'Buscar herramienta…',hidden:!filter,style:'width:100%',oninput:()=>draw(q.value),'aria-label':'Buscar'});
+  add(q,list);draw(filter);
+  return q;
+}
+let searchBox=null;
+function render(){
+  leave();main.replaceChildren();if(dlg.open)dlg.close();
+  current=location.hash.slice(1);
+  const t=Object.hasOwn(TOOLS,current)?TOOLS[current]:null;
+  $('#title').textContent=t?t.name:current==='files'?'Datos guardados':'EAMR Sensor Lab';
+  $('#back').hidden=!current;$('#bSearch').hidden=!!current;$('#bInfo').hidden=!t||!INFO[current];
+  window.scrollTo(0,0);
+  if(t)Promise.resolve(t.run()).catch(fail);
+  else if(current==='files')filesView();
+  else searchBox=home();
+}
+$('#back').onclick=()=>location.hash='';
+$('#bFiles').onclick=()=>location.hash='files';
+$('#bInfo').onclick=()=>showInfo(current);
+$('#bSet').onclick=showSettings;
+$('#bSearch').onclick=()=>{searchBox.hidden=false;searchBox.focus()};
+$('#rec').onclick=()=>recorder.toggle();
+window.addEventListener('hashchange',render);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake();else recorder.stop()});
+document.addEventListener('pointerdown',keepAwake,{once:true});
+</script>
+<script>
+'use strict';
+/* ---------- Utilidades de acústica ---------- */
+/* Analizador propio por herramienta; el micrófono se libera al salir. */
+async function micTap(size){
+  const token=viewToken,m=await openMic();
+  if(token!==viewToken){m.close();throw new DOMException('Vista cerrada','AbortError')}
+  const an=m.ctx.createAnalyser();an.fftSize=size;an.smoothingTimeConstant=0;m.src.connect(an);
+  onLeave(()=>{try{m.src.disconnect(an)}catch{}m.close()});
+  const tr=m.stream.getAudioTracks()[0];
+  if(tr)onLeave(listen(tr,'ended',()=>toast('El micrófono se desconectó. Vuelve a abrir la herramienta.')));
+  let buf=new Float32Array(size);
+  return {sr:m.ctx.sampleRate,read(){an.getFloatTimeDomainData(buf);return buf},resize(n){an.fftSize=n;buf=new Float32Array(n)}};
+}
+const pref=(k,d)=>Object.assign(d,store.get(k,{}));
+const ctl=(label,el)=>h('label',{className:'ctl'},h('span',null,label),el);
+const sel=(obj,key,opts,save,after)=>select(opts,String(obj[key]),v=>{obj[key]=typeof obj[key]==='number'?+v:v;store.set(save,obj);after?.()});
+function savePNG(canvas,name){canvas.toBlob(b=>{if(!b)return toast('No se pudo crear la imagen.');const u=URL.createObjectURL(b),a=h('a',{href:u,download:`${name}_${stamp()}.png`});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)})}
+function freezer(){const s={on:false};s.el=btn('⏸ Congelar',()=>{s.on=!s.on;s.el.classList.toggle('on',s.on);s.el.textContent=s.on?'▶ Reanudar':'⏸ Congelar'});return s}
+const hzTxt=f=>f>=1000?(f/1000).toFixed(f>=10000?1:2)+' kHz':f.toFixed(1)+' Hz';
+const ampDb=a=>20*Math.log10(a+1e-10);
+
+/* ---------- Medidor de sonido ---------- */
+async function soundView(){
+  const cfg=pref('meter',{w:'A',tau:.125});
+  const big=h('div',{className:'big'},'—'),gauge=h('progress',{max:100,value:0,style:'width:100%'}),t=tiles(['Leq','Máx','Mín','Pico']),clip=warn('Saturación del micrófono: la lectura es inferior al valor real.'),c=h('canvas',{className:'chart'});
+  clip.hidden=true;
+  let energy=0,dur=0,hi=-Infinity,lo=Infinity,pk=-Infinity,ema=null,last=0,shown=NaN,buf=[];
+  const reset=()=>{energy=dur=0;hi=pk=-Infinity;lo=Infinity;buf=[];ema=null};
+  const off=()=>calib.sound??100;
+  const ref=h('input',{type:'number',step:'any',placeholder:'dB de referencia'});
+  add(big,gauge,t.el,clip,row(ctl('Ponderación',sel(cfg,'w',[['A','A (oído)'],['C','C (graves)'],['Z','Z (plana)']],'meter',reset)),ctl('Respuesta',sel(cfg,'tau',[['0.125','Rápida'],['1','Lenta']],'meter')),btn('Reiniciar',reset)),c,
+    h('h3',null,'Calibrar contra un sonómetro'),row(ref,btn('Ajustar',()=>{const v=parseFloat(ref.value);if(!Number.isFinite(v)||!Number.isFinite(shown))return toast('Escribe la lectura de referencia con sonido presente.');calib.sound=off()+v-shown;saveCalib();reset();toast('Calibrado')})),
+    note('Sin calibrar, el valor es relativo. Usa un sonido estable para calibrar. Las ponderaciones siguen las curvas IEC 61672, pero el teléfono no es un sonómetro certificado.'));
+  recorder.arm({name:'sonometro',head:['nivel_dB','Leq_dB','pico_dBFS','ponderacion']});
+  try{
+    const m=await micTap(4096),dt=4096/m.sr;
+    every(Math.round(dt*1000),()=>{
+      const x=m.read(),now=performance.now();let p=0;for(const s of x)p=Math.max(p,Math.abs(s));
+      const raw=DSP.level(x,m.sr,cfg.w)+3.01+off(),e=10**(raw/10),a=1-Math.exp(-dt/cfg.tau);
+      ema=ema===null?e:ema+a*(e-ema);energy+=e*dt;dur+=dt;shown=10*Math.log10(ema);
+      const leq=10*Math.log10(energy/dur);if(dur>.5){hi=Math.max(hi,shown);lo=Math.min(lo,shown)}pk=Math.max(pk,ampDb(p));clip.hidden=p<.99;
+      buf.push([now,shown,leq]);while(buf[0][0]<now-30000)buf.shift();
+      recorder.add([shown,leq,ampDb(p),cfg.w],now);
+      if(now-last<100)return;last=now;
+      big.textContent=`${Math.max(0,shown).toFixed(1)} dB${cfg.w}`;gauge.value=Math.max(0,Math.min(100,shown-20));
+      t.set(0,fmt(leq,1));t.set(1,fmt(hi,1));t.set(2,fmt(lo,1));t.set(3,fmt(pk,1)+' dBFS');
+      plot(c,[{label:'nivel',color:COLORS[1],pts:buf.map(v=>[v[0],v[1]])},{label:'Leq',color:COLORS[3],pts:buf.map(v=>[v[0],v[2]])}],{span:30000});
+    });
+  }catch(e){fail(e)}
+}
+
+/* ---------- Detector de tono / afinador ---------- */
+async function pitchView(){
+  const cfg=pref('tuner',{a4:440});
+  const big=h('div',{className:'big',style:'font-size:56px'},'—'),sub=note('Emite un sonido sostenido (30–4000 Hz).'),g=h('canvas',{style:'height:110px'}),c=h('canvas',{className:'chart',style:'height:170px'});
+  const a4=h('input',{type:'number',min:'415',max:'466',step:'1',value:String(cfg.a4),onchange:()=>{const v=+a4.value;if(v>=415&&v<=466){cfg.a4=v;store.set('tuner',cfg)}else a4.value=cfg.a4}});
+  add(big,sub,g,c,row(ctl('La4 (Hz)',a4)));
+  recorder.arm({name:'tono',head:['frecuencia_Hz','nota','cents']});
+  try{
+    const m=await micTap(8192);let recent=[],hist=[],lastAt=0;
+    every(70,()=>{
+      const now=performance.now(),f=detectPitch(m.read().subarray(0,4096),m.sr,4000,30);
+      let cents=null;
+      if(f){if(recent.length&&Math.abs(Math.log2(f/recent.at(-1)))>.08)recent=[];recent.push(f);if(recent.length>5)recent.shift();
+        const med=[...recent].sort((a,b)=>a-b)[recent.length>>1],n=noteOf(med,cfg.a4);cents=n.cents;lastAt=now;
+        big.textContent=n.name;sub.textContent=`${med.toFixed(2)} Hz · ${n.cents>0?'+':''}${n.cents} cents · objetivo ${n.ref.toFixed(2)} Hz`;
+        hist.push([now,med]);recorder.add([med,n.name,n.cents],now)}
+      else if(now-lastAt>800){recent=[];big.textContent='—'}
+      while(hist.length&&hist[0][0]<now-10000)hist.shift();
+      const [x,w,ht]=fit(g),cx=w/2,cy=ht-10,R=Math.min(w/2-10,ht-24);x.strokeStyle='#555';x.lineWidth=2;x.textAlign='center';x.fillStyle='#999';
+      for(let v=-50;v<=50;v+=10){const a=v/50*1.1-Math.PI/2;x.beginPath();x.moveTo(cx+R*Math.cos(a),cy+R*Math.sin(a));x.lineTo(cx+(R-(v?8:16))*Math.cos(a),cy+(R-(v?8:16))*Math.sin(a));x.stroke()}
+      x.fillText('−50',cx-R*.95,cy);x.fillText('+50',cx+R*.95,cy);
+      if(cents!==null||now-lastAt<800){const v=cents??noteOf(recent.at(-1),cfg.a4).cents,a=v/50*1.1-Math.PI/2;x.strokeStyle=Math.abs(v)<=5?'#81d98a':'#ffd43b';x.lineWidth=4;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+(R-4)*Math.cos(a),cy+(R-4)*Math.sin(a));x.stroke()}
+      plot(c,[{label:'frecuencia Hz',color:COLORS[1],pts:hist,dots:true}]);
+    });
+  }catch(e){fail(e)}
+}
+
+/* ---------- Generador de tono ---------- */
+function tonegen(){
+  const cfg={mode:'tone',wave:'sine',f:440,f2:444,from:100,to:8000,secs:10,vol:.15};
+  let nodes=[],gain=null,run=0,timer=null;
+  const num=(key,min,max)=>{const i=h('input',{type:'number',min:String(min),max:String(max),step:'any',value:String(cfg[key]),onchange:()=>{cfg[key]=Math.min(max,Math.max(min,+i.value||cfg[key]));i.value=cfg[key];if(key==='f')sl.value=pos(cfg.f);if(gain)start()}});return i};
+  const pos=f=>String(Math.round(Math.log(f/20)/Math.log(1000)*1000));
+  const fIn=num('f',20,20000),now=h('div',{className:'big'},'440 Hz');
+  const sl=h('input',{type:'range',min:'0',max:'1000',value:pos(440),'aria-label':'Frecuencia',oninput:()=>{cfg.f=+(20*1000**(sl.value/1000)).toFixed(1);fIn.value=cfg.f;now.textContent=cfg.f+' Hz';if(nodes[0]&&cfg.mode!=='sweep'&&cfg.mode!=='noise')nodes[0].frequency.setTargetAtTime(cfg.f,actx.currentTime,.01)}});
+  const stop=()=>{run++;clearInterval(timer);if(gain){const g=gain,t=actx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.02);nodes.forEach(n=>{try{n.stop(t+.15)}catch{}});setTimeout(()=>g.disconnect(),300)}nodes=[];gain=null;play.textContent='▶ Emitir';play.classList.remove('on')};
+  async function start(){
+    stop();const my=run,ctx=await audioCtx();if(my!==run)return;
+    gain=ctx.createGain();gain.gain.value=0;gain.gain.setTargetAtTime(cfg.mode==='dual'?cfg.vol/2:cfg.vol,ctx.currentTime,.02);gain.connect(ctx.destination);
+    const osc=f=>{const o=ctx.createOscillator();o.type=cfg.wave;o.frequency.value=f;o.connect(gain);o.start();nodes.push(o);return o};
+    if(cfg.mode==='noise'||cfg.mode==='pink'){
+      const b=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate),d=b.getChannelData(0);let b0=0,b1=0,b2=0;
+      for(let i=0;i<d.length;i++){const w=Math.random()*2-1;if(cfg.mode==='noise')d[i]=w*.6;else{b0=.99765*b0+w*.099046;b1=.963*b1+w*.2965164;b2=.57*b2+w*1.0526913;d[i]=(b0+b1+b2+w*.1848)*.15}}
+      const s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.connect(gain);s.start();nodes.push(s);now.textContent=cfg.mode==='noise'?'Ruido blanco':'Ruido rosa';
+    }else if(cfg.mode==='sweep'){
+      const o=osc(cfg.from),t0=ctx.currentTime;o.frequency.setValueAtTime(cfg.from,t0);o.frequency.exponentialRampToValueAtTime(cfg.to,t0+cfg.secs);
+      timer=setInterval(()=>{const k=(ctx.currentTime-t0)/cfg.secs;if(k>=1)return stop();now.textContent=hzTxt(cfg.from*(cfg.to/cfg.from)**k)},100);
+    }else{osc(cfg.f);if(cfg.mode==='dual'){osc(cfg.f2);now.textContent=`${cfg.f} + ${cfg.f2} Hz · batido ${Math.abs(cfg.f-cfg.f2).toFixed(1)} Hz`}else now.textContent=cfg.f+' Hz'}
+    play.textContent='■ Detener';play.classList.add('on');
+  }
+  const play=btn('▶ Emitir',()=>gain?stop():start());onLeave(stop);
+  const groups={tone:row(ctl('Frecuencia Hz',fIn)),dual:row(ctl('Segundo tono Hz',num('f2',20,20000))),sweep:row(ctl('Desde Hz',num('from',20,20000)),ctl('Hasta Hz',num('to',20,20000)),ctl('Duración s',num('secs',1,120)))};
+  const vis=()=>{groups.tone.hidden=cfg.mode!=='tone'&&cfg.mode!=='dual';groups.dual.hidden=cfg.mode!=='dual';groups.sweep.hidden=cfg.mode!=='sweep'};
+  const pick=(key,opts)=>select(opts,cfg[key],v=>{cfg[key]=v;vis();if(gain)start()});
+  add(warn('Empieza con volumen bajo; los tonos agudos pueden dañar el oído aunque se perciban débiles.'),now,
+    row(ctl('Modo',pick('mode',[['tone','Tono'],['dual','Dos tonos'],['sweep','Barrido'],['noise','Ruido blanco'],['pink','Ruido rosa']])),ctl('Onda',pick('wave',[['sine','Senoidal'],['square','Cuadrada'],['triangle','Triangular'],['sawtooth','Sierra']]))),
+    groups.tone,groups.dual,sl,groups.sweep,row([100,261.63,440,1000,5000].map(f=>btn(String(f),()=>{cfg.f=f;fIn.value=f;sl.value=pos(f);now.textContent=f+' Hz';if(gain)start()}))),
+    h('p',null,'Volumen'),h('input',{type:'range',min:'0',max:'1',step:'.01',value:'.15','aria-label':'Volumen',oninput:e=>{cfg.vol=+e.target.value;if(gain)gain.gain.setTargetAtTime(cfg.mode==='dual'?cfg.vol/2:cfg.vol,actx.currentTime,.02)}}),row(play));
+  vis();
+}
+
+/* ---------- Osciloscopio ---------- */
+async function scopeView(){
+  const cfg=pref('scope',{ms:20,gain:1,level:0});
+  const t=tiles(['Frecuencia','Vpp rel.','RMS dBFS']),c=h('canvas',{style:'height:300px'}),fz=freezer();let data=[];
+  const lvl=h('input',{type:'range',min:'-0.5',max:'0.5',step:'0.01',value:String(cfg.level),'aria-label':'Nivel de disparo',oninput:()=>{cfg.level=+lvl.value;store.set('scope',cfg)}});
+  add(t.el,c,row(ctl('Ventana',sel(cfg,'ms',[2,5,10,20,50,100].map(v=>[String(v),v+' ms']),'scope')),ctl('Ganancia',sel(cfg,'gain',[1,2,5,10,20,50].map(v=>[String(v),'×'+v]),'scope')),fz.el,btn('PNG',()=>savePNG(c,'osciloscopio'))),h('p',{className:'note'},'Nivel de disparo (línea amarilla)'),lvl);
+  recorder.arm({name:'osciloscopio',head:['tiempo_ms','amplitud'],snapshot:()=>data.slice()});
+  try{
+    const m=await micTap(16384);
+    frame(()=>{
+      const [g,w,ht]=fit(c);
+      if(!fz.on){
+        const x=m.read(),n=Math.min(x.length-1,Math.round(cfg.ms/1000*m.sr));let s=x.length-n;
+        for(let i=x.length-n;i>0;i--)if(x[i-1]<cfg.level&&x[i]>=cfg.level){s=i;break}
+        data=Array.from({length:n},(_,i)=>[i/m.sr*1000,x[s+i]]);
+        let lo=1,hi=-1,e=0;for(const v of x){lo=Math.min(lo,v);hi=Math.max(hi,v);e+=v*v}
+        const f=detectPitch(x.subarray(x.length-4096),m.sr,4000,30);
+        t.set(0,f?hzTxt(f):'—');t.set(1,(hi-lo).toFixed(3));t.set(2,ampDb(Math.sqrt(e/x.length)).toFixed(1));
+      }
+      g.strokeStyle='#2c2c2c';g.lineWidth=1;g.beginPath();for(let i=1;i<10;i++){g.moveTo(i*w/10,0);g.lineTo(i*w/10,ht)}for(let i=1;i<8;i++){g.moveTo(0,i*ht/8);g.lineTo(w,i*ht/8)}g.stroke();
+      const Y=v=>ht/2-Math.max(-1,Math.min(1,v*cfg.gain))*ht/2;
+      g.strokeStyle='#ffd43b55';g.beginPath();g.moveTo(0,Y(cfg.level));g.lineTo(w,Y(cfg.level));g.stroke();
+      g.strokeStyle='#81d98a';g.lineWidth=settings.line;g.beginPath();data.forEach(([,v],i)=>g[i?'lineTo':'moveTo'](i/(data.length-1)*w,Y(v)));g.stroke();
+      g.fillStyle='#999';g.fillText(`${cfg.ms/10} ms/div`,w-70,ht-6);
+    });
+  }catch(e){fail(e)}
+}
+
+/* ---------- Analizador de espectro ---------- */
+const FFT_SIZES=[2048,4096,8192,16384,32768].map(n=>[String(n),String(n)]);
+const WINDOWS=[['hann','Hann'],['hamming','Hamming'],['blackman','Blackman-Harris'],['flattop','Flat top (amplitud)'],['rect','Rectangular']];
+async function spectrumView(){
+  const cfg=pref('spec',{n:8192,win:'hann',view:'line',scale:'log',w:'Z',avg:.6,floor:-110,max:0});
+  if(!cfg.max)cfg.max=20000;
+  const big=h('div',{className:'big'},'—'),c=h('canvas',{style:'height:340px;touch-action:none'}),read=note('Toca la gráfica para leer una frecuencia.'),tb=h('table'),fz=freezer();
+  let hold=false,peakHold=null,ref=null,sm=null,cursor=null,freqs=[],tm=null,tap=null,lastTb=0,thdTxt='';
+  const holdBtn=btn('Retener picos',()=>{hold=!hold;peakHold=null;holdBtn.classList.toggle('on',hold)});
+  const refBtn=btn('Fijar referencia',()=>{ref=ref?null:sm&&Float64Array.from(sm);refBtn.classList.toggle('on',!!ref);refBtn.textContent=ref?'Quitar referencia':'Fijar referencia'});
+  const clear=()=>{sm=peakHold=ref=null;refBtn.classList.remove('on');refBtn.textContent='Fijar referencia'};
+  add(big,c,read,row(fz.el,holdBtn,refBtn,btn('PNG',()=>savePNG(c,'espectro'))),
+    row(ctl('Vista',sel(cfg,'view',[['line','Línea'],['third','1/3 oct.'],['octave','Octavas']],'spec')),ctl('Escala',sel(cfg,'scale',[['log','Log'],['lin','Lineal']],'spec')),ctl('Hasta',sel(cfg,'max',[['2000','2 kHz'],['5000','5 kHz'],['8000','8 kHz'],['20000','20 kHz']],'spec'))),
+    row(ctl('Tamaño FFT',sel(cfg,'n',FFT_SIZES,'spec',()=>{tap?.resize(cfg.n);clear()})),ctl('Ventana',sel(cfg,'win',WINDOWS,'spec',clear)),ctl('Ponderación',sel(cfg,'w',[['Z','Z'],['A','A'],['C','C']],'spec',clear))),
+    row(ctl('Promedio',sel(cfg,'avg',[['0','Sin'],['0.6','Medio'],['0.85','Alto'],['0.96','Muy alto']],'spec')),ctl('Piso dB',sel(cfg,'floor',[['-90','−90'],['-110','−110'],['-130','−130']],'spec'))),
+    h('h3',null,'Picos principales'),tb);
+  recorder.arm({name:'espectro',head:['frecuencia_Hz','nivel_dBFS'],snapshot:()=>freqs.slice()});
+  const fmin=()=>cfg.scale==='log'?20:0;
+  const X=(f,w)=>cfg.scale==='log'?Math.log(f/20)/Math.log(cfg.max/20)*w:f/cfg.max*w;
+  const F=(x,w)=>cfg.scale==='log'?20*(cfg.max/20)**(x/w):x/w*cfg.max;
+  const touch=e=>{const r=c.getBoundingClientRect();cursor=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))};
+  c.onpointerdown=touch;c.onpointermove=e=>{if(e.buttons)touch(e)};
+  try{
+    tap=await micTap(cfg.n);
+    frame(now=>{
+      const sr=tap.sr,df=sr/cfg.n;
+      if(!fz.on&&(!tm||now-tm>33)){
+        tm=now;const p=DSP.power(tap.read(),cfg.win);for(let i=1;i<p.length;i++)p[i]*=DSP.weight(cfg.w,i*df);
+        if(!sm||sm.length!==p.length)sm=Float64Array.from(p);else for(let i=0;i<p.length;i++)sm[i]=cfg.avg*sm[i]+(1-cfg.avg)*p[i];
+        if(hold){if(!peakHold||peakHold.length!==p.length)peakHold=Float64Array.from(sm);else for(let i=0;i<p.length;i++)peakHold[i]=Math.max(peakHold[i],sm[i])}
+      }
+      if(!sm)return;
+      const [g,w,ht]=fit(c),H=ht-16,lo=cfg.floor,Y=d=>H-Math.max(0,Math.min(1,d/-lo+1))*H;
+      g.font='11px system-ui';g.lineWidth=1;g.strokeStyle='#2c2c2c';g.fillStyle='#888';
+      for(let d=0;d>lo;d-=20){g.beginPath();g.moveTo(0,Y(d));g.lineTo(w,Y(d));g.stroke();g.fillText(d+' dB',2,Y(d)+11)}
+      const ticks=cfg.scale==='log'?[50,100,200,500,1000,2000,5000,10000]:[1,2,3,4].map(k=>k*cfg.max/5);
+      for(const f of ticks)if(f<cfg.max){const x=X(f,w);g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();g.fillText(f>=1000?f/1000+'k':f,x-8,ht-3)}
+      /* máximo por columna de pantalla: no se pierden picos al comprimir */
+      const curve=(a,color,fill,width)=>{g.beginPath();for(let x=0;x<=w;x+=1){const i0=Math.max(1,Math.floor(F(x,w)/df)),i1=Math.min(a.length-1,Math.max(i0,Math.ceil(F(x+1,w)/df)-1));let v=0;for(let i=i0;i<=i1;i++)v=Math.max(v,a[i]);const y=Y(DSP.db(v));x?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle=color;g.lineWidth=width;g.stroke();if(fill){g.lineTo(w,H);g.lineTo(0,H);g.fillStyle=fill;g.fill()}};
+      if(cfg.view==='line'){
+        const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#81d98acc');gr.addColorStop(1,'#4dabf722');
+        curve(sm,'#81d98a',gr,settings.line);
+        if(ref)curve(ref,'#4dabf7',null,1);if(peakHold)curve(peakHold,'#ff6b6b',null,1);
+      }else{
+        const step=cfg.view==='third'?1/3:1;
+        for(let k=-6/step;k<=4.4/step;k++){const fc=1000*2**(k*step),a=fc*2**(-step/2),b=fc*2**(step/2);if(b<fmin()+1||a>cfg.max)continue;
+          const sum=s=>{let v=0;for(let i=Math.max(1,Math.ceil(a/df));i<s.length&&i*df<b;i++)v+=s[i];return v/DSP.window(cfg.win,cfg.n).s2*DSP.window(cfg.win,cfg.n).s**2/cfg.n};
+          const x0=Math.max(0,X(Math.max(a,1),w)),x1=Math.min(w,X(b,w)),v=sum(sm);if(x1<=x0)continue;
+          g.fillStyle=`hsl(${140-Math.max(0,DSP.db(v)-lo)*1.2} 65% 55%)`;if(v)g.fillRect(x0+1,Y(DSP.db(v)),Math.max(1,x1-x0-2),H-Y(DSP.db(v)));
+          if(peakHold){g.fillStyle='#ff6b6b';g.fillRect(x0+1,Y(DSP.db(sum(peakHold))),Math.max(1,x1-x0-2),2)}
+          if(ref){g.fillStyle='#4dabf7';g.fillRect(x0+1,Y(DSP.db(sum(ref))),Math.max(1,x1-x0-2),2)}}
+      }
+      if(cursor!==null){const f=Math.max(df,F(cursor*w,w)),i=Math.min(sm.length-1,Math.round(f/df));g.strokeStyle='#ffd43b';g.lineWidth=1;g.beginPath();g.moveTo(cursor*w,0);g.lineTo(cursor*w,H);g.stroke();
+        read.textContent=`Cursor: ${hzTxt(i*df)} · ${DSP.db(sm[i]).toFixed(1)} dB${ref?` · diferencia ${(DSP.db(sm[i])-DSP.db(ref[i])).toFixed(1)} dB`:''}`}
+      if(now-lastTb>300){lastTb=now;
+        const pk=DSP.peaks(sm,sr,cfg.n,5,cfg.floor+25),f0=pk[0];
+        thdTxt=f0&&f0.f>40&&f0.f<cfg.max/3&&f0.db>-60?` · THD ≈ ${DSP.thd(sm,sr,cfg.n,f0.f).toFixed(1)} %`:'';
+        big.textContent=f0?`${hzTxt(f0.f)} · ${f0.db.toFixed(0)} dB`:'silencio';
+        tb.replaceChildren(h('tr',null,['Frecuencia','Nivel dBFS','Nota'].map(x=>h('th',null,x))),...pk.map(p=>{const n=noteOf(p.f);return h('tr',null,h('td',null,hzTxt(p.f)),h('td',null,p.db.toFixed(1)),h('td',null,`${n.name} ${n.cents>0?'+':''}${n.cents}`))}),h('tr',null,h('td',{colSpan:3},`Resolución ${df.toFixed(2)} Hz${thdTxt}`)));
+        freqs=Array.from(sm,(v,i)=>[+(i*df).toFixed(3),+DSP.db(v).toFixed(2)]).filter(r=>r[0]<=cfg.max);
+      }
+    });
+  }catch(e){fail(e)}
+}
+
+/* ---------- Espectrograma ---------- */
+const MAPS={inferno:['#000004','#320a5e','#781c6d','#bc3754','#ed6925','#fbb61a','#fcffa4'],viridis:['#440154','#414487','#2a788e','#22a884','#7ad151','#fde725'],hielo:['#000000','#06245c','#1763b5','#3fb6e0','#c9f4ff','#ffffff'],gris:['#000000','#ffffff']};
+function lut(name){const c=document.createElement('canvas');c.width=256;c.height=1;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,256,0),s=MAPS[name]||MAPS.inferno;s.forEach((col,i)=>gr.addColorStop(i/(s.length-1),col));g.fillStyle=gr;g.fillRect(0,0,256,1);return g.getImageData(0,0,256,1).data}
+async function spectrogramView(){
+  const cfg=pref('sgram',{n:4096,scale:'log',max:8000,map:'inferno',floor:-100,top:-20,speed:50,view:'2d'});
+  const W=600,H=384,big=h('div',{className:'big'},'—'),c=h('canvas',{style:'height:380px;touch-action:none'}),read=note('Congela y toca la imagen para leer tiempo y frecuencia.'),fz=freezer();
+  const off=document.createElement('canvas');off.width=W;off.height=H;const og=off.getContext('2d');
+  let cols=[],colors=lut(cfg.map),cursor=null,tap=null,dirty=true,added=0;
+  const F=y=>cfg.scale==='log'?40*(cfg.max/40)**y:y*cfg.max; /* y: 0 abajo, 1 arriba */
+  function column(col,x){
+    const img=og.createImageData(1,H),df=col.sr/(col.db.length*2),n=col.db.length;
+    for(let py=0;py<H;py++){const a=F((H-1-py)/H)/df,b=F((H-py)/H)/df;let v;
+      if(b-a<1){const m=(a+b)/2,i=Math.min(n-2,Math.floor(m));v=col.db[i]+(col.db[i+1]-col.db[i])*(m-i)}
+      else{v=-200;for(let i=Math.floor(a);i<Math.min(n,Math.ceil(b));i++)v=Math.max(v,col.db[i])}
+      const k=Math.round(Math.max(0,Math.min(1,(v-cfg.floor)/(cfg.top-cfg.floor)))*255)*4,o=py*4;img.data[o]=colors[k];img.data[o+1]=colors[k+1];img.data[o+2]=colors[k+2];img.data[o+3]=255}
+    og.putImageData(img,x,0);
+  }
+  function redraw(){og.fillStyle='#000';og.fillRect(0,0,W,H);colors=lut(cfg.map);cols.forEach((col,i)=>column(col,W-cols.length+i))}
+  const changed=()=>{redraw();dirty=true},restart=()=>{cols=[];tap?.resize(cfg.n);changed()};
+  add(big,c,read,row(fz.el,btn('Limpiar',()=>{cols=[];changed()}),btn('PNG',()=>savePNG(c,'espectrograma')),btn('CSV matriz',()=>{
+      if(!cols.length)return toast('Aún no hay datos.');
+      const step=Math.max(1,Math.ceil(Math.min(cfg.max/(cols[0].sr/cfg.n),cols[0].db.length)/512)),df=cols[0].sr/cfg.n,bins=[];
+      for(let i=1;i<cols[0].db.length&&i*df<=cfg.max;i+=step)bins.push(i);
+      saveFile('espectrograma_matriz',toCSV(['tiempo_s',...bins.map(i=>(i*df).toFixed(1)+' Hz')],cols.map(k=>[k.t,...bins.map(i=>{let v=-200;for(let j=i;j<i+step&&j<k.db.length;j++)v=Math.max(v,k.db[j]);return +v.toFixed(1)})])),cols.length)})),
+    row(ctl('Vista',sel(cfg,'view',[['2d','Plano'],['3d','Cascada 3D']],'sgram',changed)),ctl('Colores',sel(cfg,'map',Object.keys(MAPS).map(k=>[k,k]),'sgram',changed)),ctl('Escala',sel(cfg,'scale',[['log','Log'],['lin','Lineal']],'sgram',changed))),
+    row(ctl('Hasta',sel(cfg,'max',[['2000','2 kHz'],['5000','5 kHz'],['8000','8 kHz'],['20000','20 kHz']],'sgram',changed)),ctl('Tamaño FFT',sel(cfg,'n',FFT_SIZES.slice(0,4),'sgram',restart)),ctl('Velocidad',sel(cfg,'speed',[['100','Lenta'],['50','Media'],['25','Rápida']],'sgram',()=>{cols=[];changed();setSpeed()}))),
+    row(ctl('Piso dB',sel(cfg,'floor',[['-120','−120'],['-100','−100'],['-80','−80']],'sgram',changed)),ctl('Techo dB',sel(cfg,'top',[['-40','−40'],['-20','−20'],['0','0']],'sgram',changed))),
+    note('FFT grande: más detalle en frecuencia. FFT pequeña: más detalle en el tiempo.'));
+  recorder.arm({name:'espectrograma',head:['tiempo_s','pico_Hz','nivel_dBFS'],snapshot:()=>cols.map(k=>[k.t,k.f,k.peak])});
+  const touch=e=>{const r=c.getBoundingClientRect();cursor=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];dirty=true};
+  c.onpointerdown=touch;c.onpointermove=e=>{if(e.buttons)touch(e)};
+  redraw();
+  let timer=null,t0=0;onLeave(()=>clearInterval(timer));
+  function setSpeed(){clearInterval(timer);if(!tap)return;timer=setInterval(()=>{
+    if(fz.on)return;const p=DSP.power(tap.read(),'hann'),db=Float32Array.from(p,DSP.db),df=tap.sr/cfg.n;
+    let pk=3;for(let i=4;i<db.length&&i*df<=cfg.max;i++)if(db[i]>db[pk])pk=i;
+    cols.push({t:+((performance.now()-t0)/1000).toFixed(3),db,sr:tap.sr,f:+(pk*df).toFixed(1),peak:+db[pk].toFixed(1)});if(cols.length>W)cols.shift();
+    added++;og.drawImage(off,-1,0);column(cols.at(-1),W-1);dirty=true;
+  },cfg.speed)}
+  try{
+    tap=await micTap(cfg.n);t0=performance.now();setSpeed();
+    let lastText=0;
+    frame(now=>{
+      const last=cols.at(-1);
+      if(last&&now-lastText>200){lastText=now;big.textContent=last.peak>cfg.floor+20?`Pico ${hzTxt(last.f)}`:'silencio'}
+      if(!dirty)return;dirty=false;
+      const [g,w,ht]=fit(c),L=38,pw=w-L,ph=ht-18;g.font='11px system-ui';
+      if(cfg.view==='3d'){
+        for(let i=39;i>=0;i--){const col=cols[cols.length-1-i*4];if(!col)continue;const d=i/40,x0=d*w*.22,ww=w*.76,base=ph-d*ph*.62,df=col.sr/(col.db.length*2);
+          g.beginPath();g.moveTo(x0,base);for(let x=0;x<=ww;x+=2){const b=Math.min(col.db.length-1,Math.round(F(x/ww)/df)),b2=Math.min(col.db.length-1,Math.round(F((x+2)/ww)/df));let v=col.db[b];for(let j=b;j<b2;j++)v=Math.max(v,col.db[j]);const k=Math.max(0,Math.min(1,(v-cfg.floor)/(cfg.top-cfg.floor)));g.lineTo(x0+x,base-k*ph*.36)}
+          g.lineTo(x0+ww,base);g.fillStyle='#111';g.fill();const k=Math.round((1-d*.7)*200+40)*4;g.strokeStyle=`rgb(${colors[k]},${colors[k+1]},${colors[k+2]})`;g.lineWidth=1.5;g.stroke()}
+        g.fillStyle='#999';g.fillText(`${cfg.scale==='log'?'40 Hz':'0'} → ${cfg.max/1000} kHz`,6,ht-4);return;
+      }
+      g.imageSmoothingEnabled=true;g.drawImage(off,L,0,pw,ph);
+      g.fillStyle='#aaa';g.strokeStyle='#fff3';
+      const ticks=cfg.scale==='log'?[100,200,500,1000,2000,5000,10000,20000]:[0,1,2,3,4,5].map(k=>k*cfg.max/5);
+      for(const f of ticks){const y=cfg.scale==='log'?Math.log(f/40)/Math.log(cfg.max/40):f/cfg.max;if(y<0||y>1.001)continue;const Y=ph*(1-y);g.fillText(f>=1000?f/1000+'k':f,2,Math.max(10,Math.min(ph,Y+4)));g.beginPath();g.moveTo(L-4,Y);g.lineTo(L,Y);g.stroke()}
+      const span=cols.length>1?(cols.at(-1).t-cols[0].t)/(cols.length-1)*W:W*cfg.speed/1000;
+      for(let k=0;k<=4;k++)g.fillText(`−${(span*(1-k/4)).toFixed(0)}s`,L+Math.min(pw-24,k*pw/4),ht-4);
+      if(cursor){const [cx,cy]=cursor,x=cx*w,y=cy*ht;g.strokeStyle='#fff';g.beginPath();g.moveTo(x,0);g.lineTo(x,ph);g.moveTo(L,y);g.lineTo(w,y);g.stroke();
+        const i=Math.floor((x-L)/pw*W)-(W-cols.length),col=cols[i],f=F(1-y/ph);
+        if(col&&y<=ph&&x>=L){const b=Math.min(col.db.length-1,Math.round(f/(col.sr/(col.db.length*2))));read.textContent=`t = ${col.t.toFixed(2)} s · ${hzTxt(f)} · ${col.db[b].toFixed(1)} dBFS`}}
+    });
+  }catch(e){fail(e)}
+}
+</script>
+<script>
+'use strict';
+const hasMag=()=>'Magnetometer' in window;
+const FLAG_HELP='Para usar el magnetómetro: abre chrome://flags/#enable-generic-sensor-extra-classes, elige Enabled y reinicia el navegador. En Brave permite además los sensores de movimiento. Samsung Internet puede no ofrecerlo.';
+const fieldQuality=t=>t<25?['Campo débil para ser el terrestre: posible apantallamiento o calibración pendiente','#ffd43b']:t>65?['Campo mayor que el terrestre: imán, metal o corriente cerca','#ff6b6b']:['Dentro del rango terrestre (25–65 µT)','#81d98a'];
+const calText=()=>calib.magCal?`Calibrado · residuo ${calib.magCal.rms.toFixed(2)} µT · cobertura ${calib.magCal.coverage}/8`:'Sin calibrar en la app';
+function median(a){const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]}
+function smoother(mode){
+  const win=[];let prev=null;
+  return v=>{
+    if(mode()==='median'){win.push(v);if(win.length>5)win.shift();return v.map((_,i)=>median(win.map(r=>r[i])))}
+    if(mode()==='ema'){prev=prev?prev.map((p,i)=>p+.2*(v[i]-p)):v.slice();return prev.slice()}
+    prev=null;win.length=0;return v;
+  };
+}
+
+/* Calibración guiada: recoge muestras crudas, ajusta un elipsoide y valida la cobertura. */
+function magCalibrate(){
+  const info=h('p',null,'Gira el teléfono lentamente en TODAS las direcciones (dibuja ochos y voltéalo). Hazlo lejos de metales, imanes y computadoras.'),bar=h('progress',{max:30,value:0,style:'width:100%'}),zones=h('div',{className:'big'},'0/8 zonas');
+  const pts=[];let stop=()=>{},timer=null,done=false,started=false;
+  const finish=()=>{if(done)return;done=true;clearInterval(timer);stop();const r=DSP.magFit(pts);
+    if(r.error){info.textContent=r.error+' Vuelve a intentarlo; se conserva la calibración anterior.';return}
+    calib.magCal=r;delete calib.magOff;saveCalib();info.textContent=`Listo. Residuo ${r.rms.toFixed(2)} µT (${(r.rms/r.radius*100).toFixed(1)} %). Campo ajustado ${r.radius.toFixed(1)} µT. Si el residuo supera el 5 %, repite en otro sitio.`};
+  openDlg('Calibrar magnetómetro',info,zones,bar,row(btn('Terminar ahora',finish),btn('Borrar calibración',()=>{delete calib.magCal;delete calib.magOff;saveCalib();toast('Calibración borrada')})));
+  const close=()=>{done=true;clearInterval(timer);stop();dlg.removeEventListener('close',close)};
+  dlg.addEventListener('close',close);onLeave(close);
+  openSource('mag',v=>pts.push(v.slice(0,3)),{raw:true,hz:30}).then(st=>{
+    stop=st.stop;if(done)return stop();
+    let t=0;timer=setInterval(()=>{t+=.5;bar.value=t;if(pts.length>10){const mid=[0,1,2].map(i=>(Math.min(...pts.map(p=>p[i]))+Math.max(...pts.map(p=>p[i])))/2);zones.textContent=`${new Set(pts.map(p=>p.map((x,i)=>x>mid[i]?1:0).join(''))).size}/8 zonas`}if(t>=30)finish()},500);
+  }).catch(e=>{info.textContent=e.message});
+}
+
+/* ---------- Magnetómetro ---------- */
+async function magnetometerView(){
+  const cfg=pref('magview',{filter:'median',thr:5});
+  const big=h('div',{className:'big'},'—'),q=h('div',{className:'note',style:'text-align:center'}),t=tiles(['x µT','y µT','z µT','Δ respecto a cero','Horizontal µT','Inclinación °','Ruido σ µT','Mín µT','Máx µT']),c=h('canvas',{className:'chart'}),cal=note(calText()),rate=note('');
+  let zero=null,cur=null,acc=null,buf=[],hist=[],osc=null,gain=null;
+  const zeroBtn=btn('Fijar cero',()=>{zero=zero?null:cur&&cur.slice(0,3);zeroBtn.classList.toggle('on',!!zero);zeroBtn.textContent=zero?'Quitar cero':'Fijar cero'});
+  const soundOff=()=>{if(osc){osc.stop();gain.disconnect();osc=null}det.classList.remove('on')};
+  const det=btn('🔔 Detector audible',async()=>{if(osc)return soundOff();const ctx=await audioCtx();osc=ctx.createOscillator();gain=ctx.createGain();gain.gain.value=0;osc.connect(gain).connect(ctx.destination);osc.start();det.classList.add('on')});
+  onLeave(soundOff);
+  add(big,q,t.el,c,row(zeroBtn,det,btn('Calibrar',magCalibrate)),
+    row(ctl('Filtro',sel(cfg,'filter',[['none','Sin filtro'],['median','Mediana'],['ema','Suavizado']],'magview')),ctl('Umbral detector',sel(cfg,'thr',[['2','2 µT'],['5','5 µT'],['15','15 µT'],['50','50 µT']],'magview'))),cal,rate,
+    note('"Fijar cero" resta el campo de fondo vectorial: solo es válido si no giras el teléfono. Inclinación y horizontal requieren tener el teléfono quieto.'));
+  every(1000,()=>cal.textContent=calText());
+  recorder.arm({name:'magnetometro',head:['x_uT','y_uT','z_uT','total_uT','delta_uT','horizontal_uT','inclinacion_deg']});
+  openSource('tilt',()=>{},{vector:v=>acc=acc?acc.map((p,i)=>p+.15*(v[i]-p)):v}).catch(()=>{});
+  const f=smoother(()=>cfg.filter);
+  try{
+    const st=await openSource('mag',(raw,now)=>{
+      const v=f(raw.slice(0,3)),tot=Math.hypot(...v),d=zero?Math.hypot(...v.map((x,i)=>x-zero[i])):NaN,hd=acc&&DSP.heading(v,acc);
+      cur=[...v,tot];buf.push([now,...cur]);while(buf[0][0]<now-10000)buf.shift();hist.push([now,tot]);while(hist[0][0]<now-3000)hist.shift();
+      recorder.add([...cur,d,hd?hd.h:'',hd?hd.incl:''],now);
+      if(osc){const base=zero?d:Math.abs(tot-45),over=base-cfg.thr;gain.gain.setTargetAtTime(over>0?.12:0,actx.currentTime,.02);osc.frequency.setTargetAtTime(Math.min(2000,300+Math.max(0,over)*12),actx.currentTime,.03)}
+      t.set(3,fmt(d,1));t.set(4,hd?fmt(hd.h,1):'—');t.set(5,hd?fmt(hd.incl,1):'—');
+    });
+    watchdog(st);
+    frame(()=>{if(!cur)return;const [x,y,z,tot]=cur,s=DSP.stats(hist.map(r=>r[1])),[msg,col]=fieldQuality(tot);
+      big.textContent=tot.toFixed(1)+' µT';q.textContent=msg;q.style.color=col;t.set(0,fmt(x,1));t.set(1,fmt(y,1));t.set(2,fmt(z,1));t.set(6,fmt(s.sd,2));t.set(7,fmt(s.min,1));t.set(8,fmt(s.max,1));
+      plot(c,['x','y','z','total'].map((n,i)=>({label:n,color:COLORS[i],pts:buf.map(r=>[r[0],r[i+1]])})).filter((_,i)=>settings.axis==='all'||['x','y','z','total'][i]===settings.axis));
+      rate.textContent=`Tasa real: ${st.hz.toFixed(1)} Hz`});
+  }catch(e){fail(e);add(warn(FLAG_HELP))}
+}
+
+/* ---------- Brújula ---------- */
+async function compass(){
+  const cfg=pref('compass',{dec:0,target:null});
+  const big=h('div',{className:'big'},'—'),c=h('canvas',{style:'aspect-ratio:1'}),sub=note(''),t=tiles(['Magnético °','Campo µT','Inclinación °','Estabilidad ±°']);
+  const dec=h('input',{type:'number',step:'0.1',min:'-90',max:'90',value:String(cfg.dec),onchange:()=>{const v=+dec.value;cfg.dec=Number.isFinite(v)&&Math.abs(v)<=90?v:0;dec.value=cfg.dec;store.set('compass',cfg)}});
+  const lock=btn('Fijar rumbo',()=>{cfg.target=cfg.target===null&&az!==null?Math.round(az):null;store.set('compass',cfg);paint()});
+  const paint=()=>{lock.textContent=cfg.target===null?'Fijar rumbo':`Quitar rumbo ${cfg.target}°`;lock.classList.toggle('on',cfg.target!==null)};
+  add(big,c,sub,t.el,row(lock,hasMag()&&btn('Calibrar',magCalibrate)),row(ctl('Declinación (este +)',dec)),
+    h('p',{className:'note'},'Norte verdadero = magnético + declinación. ',h('a',{href:'https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml',target:'_blank',rel:'noopener noreferrer'},'Calcula la de tu zona (NOAA)')));
+  paint();
+  let az=null,tl=[0,0],acc=null,sx=0,sy=0,init=false,hist=[],mag=NaN,incl=NaN,abs=true,source='';
+  recorder.arm({name:'brujula',head:['azimut_magnetico_deg','azimut_verdadero_deg','campo_uT','inclinacion_deg','fuente']});
+  /* promedio circular: evita el salto entre 359° y 0° */
+  const push=(a,now)=>{const r=a/DEG,k=init?.18:1;init=true;sx+=k*(Math.cos(r)-sx);sy+=k*(Math.sin(r)-sy);az=(Math.atan2(sy,sx)*DEG+360)%360;hist.push([now,a]);while(hist[0][0]<now-2000)hist.shift();recorder.add([az,(az+cfg.dec+360)%360,mag,incl,source],now)};
+  openSource('tilt',v=>tl=v,{vector:v=>acc=acc?acc.map((p,i)=>p+.15*(v[i]-p)):v}).catch(()=>{});
+  let own=false;
+  if(hasMag())try{const f=smoother(()=>'median');const st=await openSource('mag',(v,now)=>{const m=f(v.slice(0,3));mag=Math.hypot(...m);const hd=acc&&DSP.heading(m,acc);if(!hd)return;incl=hd.incl;source='magnetometro+acelerometro';push(hd.az,now)},{hz:30});watchdog(st);own=true}catch(e){if(e.name==='AbortError')throw e;console.warn(e)}
+  if(!own)try{const st=await openSource('orient',(v,now,s)=>{abs=s.absolute;source=abs?'orientacion_absoluta':'orientacion_relativa';push(v[0],now)});watchdog(st)}catch(e){fail(e)}
+  const card=['N','NE','E','SE','S','SO','O','NO'];
+  frame(()=>{
+    const tru=az===null?0:(az+cfg.dec+360)%360;
+    const [g,w,ht]=fit(c),R=Math.min(w,ht)/2-14;g.translate(w/2,ht/2);g.textAlign='center';g.textBaseline='middle';
+    g.strokeStyle='#555';g.beginPath();g.arc(0,0,R,0,7);g.stroke();
+    g.save();g.rotate(-tru/DEG);for(let d=0;d<360;d+=5){const l=d%30?5:11;g.strokeStyle=d%30?'#555':'#999';g.beginPath();g.moveTo(0,-R);g.lineTo(0,-R+l);g.stroke();if(d%45===0){g.fillStyle=d?'#ddd':'#ff6b6b';g.font=(d%90?13:20)+'px system-ui';g.fillText(card[d/45],0,-R+26)}else if(d%30===0){g.fillStyle='#888';g.font='10px system-ui';g.fillText(d,0,-R+22)}g.rotate(5/DEG)}g.restore();
+    if(cfg.target!==null){const a=(cfg.target-tru)/DEG;g.fillStyle='#4dabf7';g.beginPath();g.arc((R-46)*Math.sin(a),-(R-46)*Math.cos(a),7,0,7);g.fill()}
+    g.fillStyle='#ff6b6b';g.beginPath();g.moveTo(0,-R-12);g.lineTo(-9,-R+4);g.lineTo(9,-R+4);g.fill();
+    g.strokeStyle='#666';g.beginPath();g.arc(0,0,34,0,7);g.stroke();const bx=Math.max(-24,Math.min(24,-tl[1]*3)),by=Math.max(-24,Math.min(24,tl[0]*3));
+    g.fillStyle=Math.hypot(tl[0],tl[1])<2?'#81d98a':'#ffd43b';g.beginPath();g.arc(bx,-by,11,0,7);g.fill();
+    if(az===null)return;
+    big.textContent=`${Math.round(tru)%360}° ${card[Math.round(tru/45)%8]}`;
+    const dev=hist.map(r=>((r[1]-az+540)%360)-180),s=DSP.stats(dev);t.set(0,fmt(az,1));t.set(1,fmt(mag,1));t.set(2,fmt(incl,1));t.set(3,fmt(s.sd,1));
+    const diff=cfg.target===null?'':` · desvío ${(((cfg.target-tru+540)%360)-180).toFixed(0)}°`;
+    sub.textContent=(own?calText():abs?'Orientación del sistema (sin magnetómetro directo)':'Atención: orientación relativa; el norte puede no ser real')+(cfg.dec?' · norte verdadero':' · norte magnético')+diff+(Number.isFinite(mag)&&(mag<25||mag>65)?' · ⚠ interferencia':'')+(Math.hypot(tl[0],tl[1])>35?' · nivela el teléfono':'');
+  });
+}
+
+/* ---------- Magna-AR ---------- */
+async function magnaar(){
+  const v=h('video'),c=h('canvas',{style:'position:absolute;inset:0;height:100%;background:none;margin:0'}),stage=h('div',{className:'stage'},v,c),info=h('div',{className:'big'},'—');v.style.margin='0';
+  let m=null,zero=null,trail=[];
+  const zeroBtn=btn('Restar fondo',()=>{zero=zero?null:m&&m.slice(0,3);trail=[];zeroBtn.classList.toggle('on',!!zero)});
+  add(info,stage,row(zeroBtn,btn('Calibrar',magCalibrate)),note('Restar fondo vale mientras no gires el teléfono. Flecha: componentes x, y. Círculo: componente z.'));
+  recorder.arm({name:'magna_ar',head:['x_uT','y_uT','z_uT','total_uT']});
+  try{await openCam(v)}catch(e){fail(e)}
+  const f=smoother(()=>'ema');
+  try{const st=await openSource('mag',(x,t)=>{const s=f(x.slice(0,3));m=[...s,Math.hypot(...s)];recorder.add(m,t)});watchdog(st)}catch(e){fail(e);add(warn(FLAG_HELP));return}
+  frame(()=>{if(!m)return;const [g,w,ht]=fit(c),[x,y,z]=zero?m.slice(0,3).map((a,i)=>a-zero[i]):m,tot=Math.hypot(x,y,z),cx=w/2,cy=ht/2,k=Math.min(w,ht)*.4/Math.max(zero?10:60,tot);
+    info.textContent=(zero?'Δ ':'')+tot.toFixed(1)+' µT';const X=cx+x*k,Y=cy-y*k,a=Math.atan2(Y-cy,X-cx),hue=Math.max(0,200-tot*2);
+    trail.push([X,Y]);if(trail.length>25)trail.shift();g.fillStyle=`hsl(${hue} 90% 60% / .35)`;trail.forEach(p=>g.fillRect(p[0]-2,p[1]-2,4,4));
+    g.strokeStyle=g.fillStyle=`hsl(${hue} 90% 60%)`;g.lineWidth=7;g.beginPath();g.moveTo(cx,cy);g.lineTo(X,Y);g.stroke();g.beginPath();g.moveTo(X+10*Math.cos(a),Y+10*Math.sin(a));g.lineTo(X+16*Math.cos(a+2.5),Y+16*Math.sin(a+2.5));g.lineTo(X+16*Math.cos(a-2.5),Y+16*Math.sin(a-2.5));g.fill();
+    g.beginPath();g.arc(cx,cy,8+Math.min(80,Math.abs(z)*k/3),0,7);g.lineWidth=2;g.stroke();g.fillText(z>0?'z sale de la pantalla':'z entra en la pantalla',8,16)});
+}
+</script>
+<script>
+'use strict';
+/* ---------- Robustez: errores, contexto, recuperación, actualización ---------- */
+let lastErr=0;const errors=[];
+function report(e){const msg=String(e?.message||e);if(e?.name==='AbortError')return;errors.push(`${clock(Date.now())} ${msg}`);if(errors.length>20)errors.shift();if(Date.now()-lastErr>5000){lastErr=Date.now();toast('Error: '+msg.slice(0,120))}}
+addEventListener('error',e=>report(e.error||e.message));
+addEventListener('unhandledrejection',e=>report(e.reason));
+
+/* Diagnóstico para probar en el teléfono */
+async function diagnostics(){
+  const perm=async n=>{try{return (await navigator.permissions.query({name:n})).state}catch{return 'no consultable'}};
+  const yn=b=>b?'sí':'no',out=[];
+  out.push(['Versión',VERSION],['Contexto seguro (HTTPS)',yn(isSecureContext)],['Instalada',yn(matchMedia('(display-mode: standalone)').matches)],['Sin conexión lista',yn(navigator.serviceWorker?.controller)],
+    ['Movimiento (API)',yn('DeviceMotionEvent' in window)],['Magnetómetro (API)',yn('Magnetometer' in window)],['Sensor de luz (API)',yn('AmbientLightSensor' in window)],['Bloqueo de pantalla',yn('wakeLock' in navigator)],['Compartir archivos',yn(navigator.canShare?.({files:[new File(['a'],'a.csv',{type:'text/csv'})]}))]);
+  for(const [t,n] of [['Permiso micrófono','microphone'],['Permiso cámara','camera'],['Permiso ubicación','geolocation'],['Permiso acelerómetro','accelerometer'],['Permiso magnetómetro','magnetometer']])out.push([t,await perm(n)]);
+  try{const e=await navigator.storage.estimate();out.push(['Almacenamiento usado',(e.usage/1048576).toFixed(1)+' MB']);out.push(['Almacenamiento protegido',yn(await navigator.storage.persisted())])}catch{}
+  let motionHz=0;const off=listen(window,'devicemotion',e=>{if(e.accelerationIncludingGravity?.x!=null)motionHz++});await new Promise(r=>setTimeout(r,1000));off();out.push(['Eventos de movimiento por segundo',motionHz]);
+  if(current!=='diag')return;
+  const text=out.map(r=>r.join(': ')).join('\n')+'\n'+navigator.userAgent+(errors.length?'\n\nErrores:\n'+errors.join('\n'):'');
+  add(h('table',null,out.map(([k,v])=>h('tr',null,h('td',null,k),h('td',null,String(v))))),errors.length?h('pre',{style:'white-space:pre-wrap;font-size:12px'},errors.join('\n')):note('Sin errores registrados.'),
+    row(btn('Copiar informe',()=>navigator.clipboard?.writeText(text).then(()=>toast('Copiado')).catch(()=>toast('No se pudo copiar')))));
+}
+
+/* Recupera una grabación interrumpida (cierre del navegador o batería) */
+async function recover(){
+  try{const d=(await files.all()).find(f=>f.id==='draft');if(!d||recorder.active)return;
+    await files.put({name:'recuperado_'+d.name,csv:d.csv,rows:d.rows,created:d.created});await files.del('draft');toast(`Se recuperó una grabación interrumpida (${d.rows} filas)`);if(current==='files')render()}catch(e){console.warn(e)}
+}
+render();keepAwake();recover();
+if(!isSecureContext||!/^https?:$/.test(location.protocol))document.body.insertBefore(warn('Estás viendo una vista previa del archivo: los sensores, el micrófono, la cámara y el modo sin conexión no funcionan aquí. Publica la app en GitHub Pages (https) y ábrela en Chrome.'),main);
+else if(false){ /* archivo único: sin service worker */
+  const had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').catch(report);
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!$('#upd'))document.body.insertBefore(h('div',{id:'upd',className:'warn'},'Hay una versión nueva. ',btn('Recargar',()=>{recorder.stop();setTimeout(()=>location.reload(),400)})),main)});
+}
+</script>
 </body>
 </html>

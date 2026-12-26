@@ -109,63 +109,6 @@ function video(){
   add(note('El botón rojo guarda el CSV de los puntos marcados.'));
 }
 
-/* ---------- Acústica ---------- */
-async function soundView(){
-  add(note('Estimación: calibra el desplazamiento (⚙️) contra un sonómetro. No es un instrumento certificado.'));
-  await sensorView('sound');
-}
-async function pitchView(){
-  const big=h('div',{className:'big'},'—'),sub=note('Emite un sonido sostenido (50–2000 Hz).');add(big,sub);
-  let at=0;
-  await sensorView('pitch',v=>{const n=noteOf(v[0]);at=performance.now();big.textContent=`${n.name}  ${v[0].toFixed(1)} Hz`;sub.textContent=`${n.cents>0?'+':''}${n.cents} cents respecto a ${n.ref.toFixed(2)} Hz`});
-}
-function tonegen(){
-  let osc=null,gain,freq=440,wave='sine',vol=.15,run=0;
-  const num=h('input',{type:'number',value:'440',min:'20',max:'20000',step:'any'}),sl=h('input',{type:'range',min:'0',max:'1000',value:String(Math.round(Math.log(22)/Math.log(1000)*1000)),'aria-label':'Frecuencia'});
-  const set=(f,from)=>{freq=Math.min(20000,Math.max(20,+f||440));if(from!==num)num.value=String(+freq.toFixed(2));if(from!==sl)sl.value=String(Math.log(freq/20)/Math.log(1000)*1000);if(osc)osc.frequency.setTargetAtTime(freq,actx.currentTime,.01)};
-  sl.oninput=()=>set((20*1000**(sl.value/1000)).toFixed(1),sl);num.onchange=()=>set(num.value);
-  const stop=()=>{run++;if(!osc)return;gain.gain.setTargetAtTime(0,actx.currentTime,.02);osc.stop(actx.currentTime+.15);osc=null;play.textContent='▶ Emitir';play.classList.remove('on')};
-  const play=btn('▶ Emitir',async()=>{if(osc)return stop();const my=++run,ctx=await audioCtx();if(my!==run)return;osc=ctx.createOscillator();gain=ctx.createGain();osc.type=wave;osc.frequency.value=freq;gain.gain.value=0;gain.gain.setTargetAtTime(vol,ctx.currentTime,.02);osc.connect(gain).connect(ctx.destination);osc.start();play.textContent='■ Detener';play.classList.add('on')});
-  onLeave(stop);
-  const vs=h('input',{type:'range',min:'0',max:'1',step:'.01',value:'.15','aria-label':'Volumen',oninput:()=>{vol=+vs.value;if(osc)gain.gain.setTargetAtTime(vol,actx.currentTime,.02)}});
-  add(warn('Empieza con volumen bajo; los tonos agudos pueden dañar el oído aunque se perciban débiles.'),row(num,'Hz',select([['sine','Senoidal'],['square','Cuadrada'],['triangle','Triangular'],['sawtooth','Sierra']],wave,v=>{wave=v;if(osc)osc.type=v})),sl,row([100,261.63,440,1000,5000].map(f=>btn(String(f),()=>set(f)))),h('p',null,'Volumen'),vs,row(play));
-}
-async function audioView(kind){
-  const c=h('canvas',{style:'height:300px'}),info=h('div',{className:'big'},'—');let frozen=false;
-  const fz=btn('Congelar',()=>{frozen=!frozen;fz.classList.toggle('on',frozen)});
-  add(info,c,row(fz));
-  let data=[];
-  const head={scope:['tiempo_ms','amplitud'],spectrum:['frecuencia_Hz','nivel_dBFS'],spectrogram:['tiempo_s','pico_Hz','nivel_dBFS']}[kind];
-  recorder.arm({name:{scope:'osciloscopio',spectrum:'espectro',spectrogram:'espectrograma'}[kind],head,snapshot:()=>data.slice()});
-  try{
-    const m=await openMic();if(!c.isConnected){m.close();return}onLeave(m.close);
-    const sr=m.ctx.sampleRate,time=new Float32Array(m.an.fftSize),freq=new Float32Array(m.an.frequencyBinCount),t0=performance.now(),FMAX=Math.min(8000,sr/2),bins=Math.floor(FMAX/(sr/m.an.fftSize));
-    const off=document.createElement('canvas');off.width=300;off.height=256;const og=off.getContext('2d');
-    frame(()=>{
-      if(frozen)return;
-      if(kind==='scope'){
-        m.an.getFloatTimeDomainData(time);let s=1;while(s<time.length/2&&!(time[s-1]<0&&time[s]>=0))s++;if(s>=time.length/2)s=0;
-        const n=Math.min(1200,time.length-s),[g,w,ht]=fit(c);let peak=0;
-        g.strokeStyle='#333';g.beginPath();g.moveTo(0,ht/2);g.lineTo(w,ht/2);g.stroke();g.strokeStyle='#81d98a';g.lineWidth=settings.line;g.beginPath();
-        data=[];for(let i=0;i<n;i++){const y=time[s+i];peak=Math.max(peak,Math.abs(y));data.push([i/sr*1000,y]);g[i?'lineTo':'moveTo'](i/n*w,ht/2-y*ht/2)}g.stroke();
-        g.fillStyle='#999';g.fillText(`${(n/sr*1000).toFixed(1)} ms`,w-52,ht-6);info.textContent=`Amplitud pico ${peak.toFixed(3)}`;return;
-      }
-      m.an.getFloatFrequencyData(freq);let pk=3;for(let i=4;i<bins;i++)if(freq[i]>freq[pk])pk=i;
-      const f=pk*sr/m.an.fftSize,db=freq[pk];info.textContent=db>-90?`${f.toFixed(0)} Hz · ${db.toFixed(0)} dBFS`:'silencio';
-      const [g,w,ht]=fit(c);
-      if(kind==='spectrum'){
-        data=[];g.fillStyle='#81d98a';for(let i=0;i<bins;i++){const y=Math.max(0,(freq[i]+110)/100);g.fillRect(i/bins*w,ht-14,Math.max(1,w/bins),-y*(ht-20));data.push([i*sr/m.an.fftSize,Number.isFinite(freq[i])?freq[i]:''])}
-      }else{
-        og.drawImage(off,-1,0);
-        for(let y=0;y<256;y++){const v=Math.min(1,Math.max(0,(freq[Math.floor((255-y)/256*bins)]+110)/80));og.fillStyle=`hsl(${260-v*220} 90% ${v*60}%)`;og.fillRect(299,y,1,1)}
-        g.drawImage(off,0,0,w,ht-14);data.push([(performance.now()-t0)/1000,f,Number.isFinite(db)?db:'']);if(data.length>MAX_ROWS)data.shift();
-      }
-      g.fillStyle='#999';g.font='11px system-ui';
-      for(let k=0;k<=FMAX;k+=2000){if(kind==='spectrum')g.fillText(k/1000+'k',Math.min(w-18,k/FMAX*w),ht-2);else g.fillText(k/1000+' kHz',4,Math.max(10,(ht-14)*(1-k/FMAX)))}
-    });
-  }catch(e){fail(e)}
-}
-
 /* ---------- Luz ---------- */
 function luminance(video,cv,rect){
   const g=cv.getContext('2d',{willReadFrequently:true});cv.width=32;cv.height=32;
@@ -250,34 +193,6 @@ function wifi(){
     t.set(0,fmt(ms,0));t.set(1,n.downlink??'—');t.set(2,n.rtt??'—');t.set(3,kind);
     buf.push([now,ms]);while(buf[0][0]<now-60000)buf.shift();plot(c,[{label:'latencia ms',color:COLORS[2],pts:buf}],{span:60000});recorder.add([ms,n.downlink??'',n.rtt??'',kind],now)};
   ping();every(1500,ping);
-}
-
-/* ---------- Magnetismo ---------- */
-function compass(){
-  const big=h('div',{className:'big'},'—'),c=h('canvas',{style:'aspect-ratio:1'}),sub=note('Sostén el teléfono plano, lejos de metales.');add(big,c,sub);
-  let az=NaN,tl=[0,0];
-  recorder.arm({name:'brujula',head:['azimut_deg','cabeceo_deg','balanceo_deg']});
-  openSource('orient',(v,t,st)=>{az=v[0];if(!st.absolute)sub.textContent='Atención: orientación relativa; el norte puede no ser real.';recorder.add(v,t)}).then(watchdog).catch(fail);
-  openSource('tilt',v=>tl=v).catch(()=>{});
-  const card=['N','NE','E','SE','S','SO','O','NO'];
-  frame(()=>{const [g,w,ht]=fit(c),R=Math.min(w,ht)/2-12,a=Number.isFinite(az)?az:0;g.translate(w/2,ht/2);
-    g.strokeStyle='#555';g.beginPath();g.arc(0,0,R,0,7);g.stroke();g.textAlign='center';g.textBaseline='middle';
-    g.save();g.rotate(-a/DEG);for(let i=0;i<8;i++){g.fillStyle=i?'#ccc':'#ff6b6b';g.font=(i%2?13:20)+'px system-ui';g.fillText(card[i],0,-R+20);g.rotate(Math.PI/4)}g.restore();
-    g.fillStyle='#ff6b6b';g.beginPath();g.moveTo(0,-R-10);g.lineTo(-8,-R+4);g.lineTo(8,-R+4);g.fill();
-    g.beginPath();g.arc(0,0,34,0,7);g.stroke();const bx=Math.max(-60,Math.min(60,-tl[1]*3)),by=Math.max(-60,Math.min(60,tl[0]*3));
-    g.fillStyle=Math.hypot(tl[0],tl[1])<2?'#81d98a':'#ffd43b';g.beginPath();g.arc(bx,-by,14,0,7);g.fill();
-    big.textContent=Number.isFinite(az)?`${az.toFixed(0)}° ${card[Math.round(az/45)%8]}`:'—'});
-}
-async function magnaar(){
-  const v=h('video'),c=h('canvas',{style:'position:absolute;inset:0;height:100%;background:none;margin:0'}),stage=h('div',{className:'stage'},v,c),info=h('div',{className:'big'},'—');v.style.margin='0';
-  add(info,stage);let m=null;
-  recorder.arm({name:'magna_ar',head:['x_uT','y_uT','z_uT','total_uT']});
-  try{await openCam(v)}catch(e){fail(e)}
-  try{const st=await openSource('mag',(x,t)=>{m=x;recorder.add(x,t)});watchdog(st)}catch(e){fail(e);return}
-  frame(()=>{if(!m)return;const [g,w,ht]=fit(c),[x,y,z,tot]=m,cx=w/2,cy=ht/2,k=Math.min(w,ht)*.4/Math.max(60,tot);
-    info.textContent=tot.toFixed(1)+' µT';const X=cx+x*k,Y=cy-y*k,a=Math.atan2(Y-cy,X-cx);g.strokeStyle=g.fillStyle=z>0?'#ffd43b':'#4dabf7';g.lineWidth=6;
-    g.beginPath();g.moveTo(cx,cy);g.lineTo(X,Y);g.stroke();g.beginPath();g.moveTo(X+10*Math.cos(a),Y+10*Math.sin(a));g.lineTo(X+14*Math.cos(a+2.5),Y+14*Math.sin(a+2.5));g.lineTo(X+14*Math.cos(a-2.5),Y+14*Math.sin(a-2.5));g.fill();
-    g.beginPath();g.arc(cx,cy,8+Math.abs(z)*k/3,0,7);g.lineWidth=2;g.stroke();g.fillText(z>0?'z sale de la pantalla':'z entra en la pantalla',8,16)});
 }
 
 /* ---------- Otros ---------- */
@@ -408,16 +323,18 @@ function play(){
 
 /* ---------- Catálogo ---------- */
 const T=(id,name,icon,run,sensor)=>({id,name,icon,run,sensor});
+const L=name=>()=>window[name]();
 const CAT=[
  ['Cinemática',[T('gforce','Medidor de Fuerza-G','🧭',()=>sensorView('gforce'),'acelerómetro (con gravedad)'),T('linacc','Acelerómetro Lineal','➡️',()=>sensorView('linacc'),'acelerómetro fusionado'),T('gyro','Giroscopio','🔄',()=>sensorView('gyro'),'giroscopio'),T('clino','Clinómetro','📐',clino,'orientación + acelerómetro'),T('protractor','Transportador','📏',protractor,'acelerómetro / táctil'),T('motionviz','Visualizador de Movimiento','⚫',motionviz,'acelerómetro'),T('video','Análisis de Video','🎞️',video,'archivo de video')]],
- ['Acústica',[T('soundmeter','Medidor de Sonido','🔊',soundView,'micrófono'),T('pitchdet','Detector de Tono','🎵',pitchView,'micrófono'),T('tonegen','Generador de Tono','🔈',tonegen,'altavoz'),T('scope','Osciloscopio','〰️',()=>audioView('scope'),'micrófono'),T('spectrum','Analizador de Espectro','📊',()=>audioView('spectrum'),'micrófono'),T('spectrogram','Espectrograma','🌈',()=>audioView('spectrogram'),'micrófono')]],
+ ['Acústica',[T('soundmeter','Medidor de Sonido','🔊',L('soundView'),'micrófono'),T('pitchdet','Detector de Tono','🎵',L('pitchView'),'micrófono'),T('tonegen','Generador de Tono','🔈',L('tonegen'),'altavoz'),T('scope','Osciloscopio','〰️',L('scopeView'),'micrófono'),T('spectrum','Analizador de Espectro','📊',L('spectrumView'),'micrófono'),T('spectrogram','Espectrograma','🌈',L('spectrogramView'),'micrófono')]],
  ['Luz',[T('light','Sensor de Luz','☀️',lightView,'sensor de luz o cámara'),T('colordet','Detector de Color','💧',colordet,'cámara trasera'),T('colorgen','Generador de Color','🎨',colorgen,'pantalla'),T('proximeter','Proxímetro','⏱️',proximeter,'cámara (fotopuerta)'),T('strobe','Estroboscopio (beta)','⚡',strobe,'flash'),T('wifi','WiFi / Red','📶',wifi,'API de red')]],
- ['Magnetismo',[T('compass','Brújula','🧭',compass,'orientación absoluta'),T('magnetometer','Magnetómetro','🧲',()=>sensorView('mag'),'magnetómetro'),T('magnaar','Magna-AR','🧊',magnaar,'magnetómetro + cámara')]],
+ ['Magnetismo',[T('compass','Brújula','🧭',L('compass'),'orientación absoluta'),T('magnetometer','Magnetómetro','🧲',L('magnetometerView'),'magnetómetro'),T('magnaar','Magna-AR','🧊',L('magnaar'),'magnetómetro + cámara')]],
  ['Otros',[T('barometer','Barómetro','🌡️',barometer,'modelo en línea / manual'),T('ruler','Regla','📏',ruler,'pantalla táctil'),T('gps','GPS','📍',gpsView,'GNSS'),T('temp','Temperatura del Sistema','🔋',temperature,'manual + batería')]],
  ['Combinación',[T('multi','Multi Registro','🔀',multi,'varios'),T('dual','Sensor Dual','➿',dual,'dos sensores'),T('coaster','Montaña Rusa','🎢',()=>combined('montana_rusa',['gforce','linacc','gyro','gps']),'G, aceleración, giro, GPS'),T('flight','Grabadora de avión','✈️',()=>combined('vuelo',['gps','gforce','gyro']),'GPS, G, giro')]],
  ['Plotting',[T('plotter','Gráfico de Datos Manuales','📈',plotter,'captura manual')]],
  ['Juego',[T('play','Play - Desafíos','🎮',play,'varios')]]
 ];
+CAT.push(['Sistema',[T('diag','Diagnóstico del teléfono','🩺',L('diagnostics'),'APIs y permisos')]]);
 const TOOLS=Object.fromEntries(CAT.flatMap(c=>c[1]).map(t=>[t.id,t]));
 
 /* ---------- Diálogos ---------- */
@@ -441,7 +358,7 @@ function showSettings(){
   const sample=(src,secs,done)=>{const got=[];let stop=()=>{};toast(`Calibrando ${secs} s…`);openSource(src,v=>got.push(v)).then(st=>{stop=st.stop;setTimeout(()=>{stop();if(got.length<3)return toast('Sin datos suficientes.');done(got);saveCalib();toast('Calibración guardada')},secs*1000)}).catch(e=>toast(e.message))};
   const mean=(a,i)=>a.reduce((s,v)=>s+v[i],0)/a.length;
   if(id==='linacc'||id==='gyro')cal.push(note('Deja el teléfono inmóvil.'),btn('Poner a cero',()=>{delete calib[id+'Off'];sample(id,2,g=>calib[id+'Off']=[0,1,2].map(i=>mean(g,i)))}));
-  if(id==='mag')cal.push(note('Gira el teléfono en todas direcciones durante 10 s, lejos de metales (corrige el sesgo fijo).'),btn('Calibrar magnetómetro',()=>{delete calib.magOff;sample('mag',10,g=>calib.magOff=[0,1,2].map(i=>{const [lo,hi]=g.reduce(([l,u],v)=>[Math.min(l,v[i]),Math.max(u,v[i])],[1e9,-1e9]);return (lo+hi)/2}))}));
+  if(id==='mag')cal.push(note(calib.magCal?'Calibración activa.':'Sin calibrar.'),btn('Calibrar magnetómetro',magCalibrate));
   if(id==='gforce')cal.push(note('Teléfono inmóvil: ajusta el total a 1 g.'),btn('Calibrar a 1 g',()=>{delete calib.gforce;sample('gforce',2,g=>calib.gforce=1/mean(g,3))}));
   const offset=(label,key,def)=>{const i=h('input',{type:'number',step:'any',value:String(calib[key]??def)});cal.push(row(h('span',{style:'flex:1'},label),i,btn('Guardar',()=>{const v=+i.value;if(!Number.isFinite(v))return toast('Valor no válido');calib[key]=v;saveCalib();toast('Guardado')})))};
   if(id==='soundmeter')offset('Desplazamiento dB','sound',100);
@@ -454,13 +371,13 @@ function showSettings(){
     opt('Ancho de línea','line',[['1','Delgada'],['2','Media'],['3','Gruesa']]),
     opt('Tasa de recopilación','rate',Object.entries(RATES).map(([k,[n,f]])=>[k,`${n} (≤${f} Hz)`])),
     opt('Mantener pantalla encendida','awake',[['true','Sí'],['false','No']]),
-    cal.length?[h('h3',null,'Calibrar'),...cal,row(btn('Borrar calibración',()=>{['linaccOff','gyroOff','magOff','gforce','sound','light'].forEach(k=>delete calib[k]);saveCalib();toast('Calibración borrada')}))]:note('Abre un sensor compatible para calibrarlo.'),
+    cal.length?[h('h3',null,'Calibrar'),...cal,row(btn('Borrar calibración',()=>{['linaccOff','gyroOff','magOff','magCal','gforce','sound','light'].forEach(k=>delete calib[k]);saveCalib();toast('Calibración borrada')}))]:note('Abre un sensor compatible para calibrarlo.'),
     note(`Versión ${VERSION}. Vista y eje aplican a las pantallas de un solo sensor.`));
 }
 
 /* ---------- Carpeta ---------- */
 async function filesView(){
-  let list;try{list=await files.all()}catch(e){return fail(e)}
+  let list;try{list=(await files.all()).filter(f=>f.id!=='draft')}catch(e){return fail(e)}
   if(current!=='files')return;
   if(!list.length){add(note('Aún no hay datos guardados. Graba con el botón rojo.'));return}
   list.sort((a,b)=>b.created-a.created);
@@ -487,7 +404,7 @@ function render(){
   current=location.hash.slice(1);
   const t=Object.hasOwn(TOOLS,current)?TOOLS[current]:null;
   $('#title').textContent=t?t.name:current==='files'?'Datos guardados':'EAMR Sensor Lab';
-  $('#back').hidden=!current;$('#bSearch').hidden=!!current;$('#bInfo').hidden=!t;
+  $('#back').hidden=!current;$('#bSearch').hidden=!!current;$('#bInfo').hidden=!t||!INFO[current];
   window.scrollTo(0,0);
   if(t)Promise.resolve(t.run()).catch(fail);
   else if(current==='files')filesView();
@@ -502,5 +419,3 @@ $('#rec').onclick=()=>recorder.toggle();
 window.addEventListener('hashchange',render);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake();else recorder.stop()});
 document.addEventListener('pointerdown',keepAwake,{once:true});
-render();keepAwake();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn(e));
