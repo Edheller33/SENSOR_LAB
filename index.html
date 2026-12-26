@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#4caf50">
+<title>EAMR Sensor Lab</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#1b1b1b;--card:#313131;--g:#4caf50;--gl:#81d98a;--tx:#e6e6e6;--mu:#a5a5a5;--sec:#e07a7f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;display:flex;align-items:center;gap:4px;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px}
+header h1{flex:1;min-width:0;font-size:16px;font-weight:500;margin:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:none;border:0;color:#fff;font-size:20px;min-width:40px;min-height:44px;padding:0 4px}
+main{padding:12px 14px calc(110px + env(safe-area-inset-bottom));max-width:720px;margin:auto}
+h2{font-size:13px;font-weight:500;letter-spacing:.08em;color:var(--sec);margin:22px 6px 8px;text-transform:uppercase}
+h3{font-size:16px;margin:18px 0 6px;color:var(--gl)}
+.item{display:flex;align-items:center;gap:14px;width:100%;background:var(--card);color:var(--tx);border:0;border-radius:16px;padding:12px 14px;margin:6px 0;font:inherit;text-align:left}
+.item .ic{width:40px;height:40px;border-radius:50%;background:#3b463c;color:var(--gl);display:grid;place-items:center;font-size:19px;flex:none}
+.item b{flex:1;font-weight:400}
+.card{background:var(--card);border-radius:14px;padding:12px;margin:10px 0}
+.big{font-size:36px;font-variant-numeric:tabular-nums;text-align:center;color:var(--gl);overflow-wrap:anywhere}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:8px 0}
+.vals div{background:#262626;border-radius:10px;padding:8px;text-align:center}
+.vals span{display:block;font-size:12px;color:var(--mu)}
+.vals strong{font-size:17px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+canvas,video{display:block;width:100%;border-radius:12px;background:#111;margin:8px 0}
+canvas.chart{height:230px}
+.btn,select,input,textarea{font:inherit;background:#3d3d3d;color:var(--tx);border:1px solid #555;border-radius:10px;padding:9px 12px;min-height:42px;max-width:100%}
+.btn.on{background:var(--g);border-color:var(--g);color:#fff}
+textarea{width:100%;min-height:140px}
+input[type=range]{width:100%;padding:0}
+input[type=number]{width:120px}
+input[type=color]{width:64px;padding:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+label.chk{display:flex;gap:8px;align-items:center;min-height:38px}
+.note{font-size:13px;color:var(--mu);margin:8px 2px}
+.warn{border-left:4px solid #ffb300;background:#332d1f;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px}
+#rec{position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom));width:66px;height:66px;border-radius:50%;border:0;background:#e53935;color:#fff;font-size:24px;box-shadow:0 4px 14px #0009;z-index:6}
+#rec.on{animation:p 1s infinite alternate}
+@keyframes p{to{background:#8e1b19}}
+#recinfo{position:fixed;right:96px;bottom:calc(40px + env(safe-area-inset-bottom));background:#000c;border-radius:8px;padding:4px 10px;font-size:13px;z-index:6}
+[hidden]{display:none!important}
+dialog{background:#262626;color:var(--tx);border:0;border-radius:16px;width:min(94vw,620px);max-height:86vh;padding:16px}
+dialog::backdrop{background:#000a}
+a{color:var(--gl)}
+.full{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:30px}
+.stage{position:relative;touch-action:none}
+.ctl{display:flex;flex-direction:column;flex:1;min-width:104px;font-size:12px;color:var(--mu);gap:3px}
+.ctl select,.ctl input{width:100%;font-size:15px;color:var(--tx)}
+progress{accent-color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid #444;padding:5px;text-align:left}
+</style>
+</head>
+<body>
+<header>
+<button id="back" aria-label="Atrás" hidden>←</button>
+<h1 id="title">EAMR Sensor Lab</h1>
+<button id="bSearch" aria-label="Buscar">🔍</button>
+<button id="bInfo" aria-label="Información" hidden>ⓘ</button>
+<button id="bSet" aria-label="Ajustes">⚙️</button>
+<button id="bFiles" aria-label="Datos guardados">📁</button>
+</header>
+<main id="main"><p id="boot-msg">La app no cargó. Faltan archivos .js junto a index.html: súbelos todos a GitHub Pages o usa el archivo único EAMR-Sensor-Lab.html.</p><noscript>Esta aplicación requiere JavaScript.</noscript></main>
+<div id="recinfo" hidden></div>
+<button id="rec" aria-label="Grabar" hidden>●</button>
+<dialog id="dlg"></dialog>
+<script src="core.js"></script>
+<script src="dsp.js"></script>
+<script src="info.js"></script>
+<script src="tools.js"></script>
+<script src="acoustics.js"></script>
+<script src="magnet.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>
