@@ -117,9 +117,9 @@ function luminance(video,cv,rect){
   const n=d.length/4;R/=n;G/=n;B/=n;return {R,G,B,Y:(.2126*R+.7152*G+.0722*B)/2.55};
 }
 async function lightView(){
-  if('AmbientLightSensor' in window){await sensorView('light');return}
+  if('AmbientLightSensor' in window&&await probe('light')){await sensorView('light');return}
   const v=h('video'),big=h('div',{className:'big'},'—'),c=h('canvas',{className:'chart'}),buf=[],cv=document.createElement('canvas');
-  add(warn('El navegador no expone el sensor de luz (en Chrome: chrome://flags/#enable-experimental-web-platform-features). Modo cámara: valor RELATIVO, no lux.'),big,c,v);
+  add(warn('Modo cámara: valor RELATIVO, no lux.'),big,c,v);
   recorder.arm({name:'luz_relativa',head:['luminancia_rel_pct']});
   try{await openCam(v,'user');every(1000/RATES[settings.rate][1],()=>{if(!v.videoWidth)return;const Y=luminance(v,cv).Y,t=performance.now();buf.push([t,Y]);while(buf[0][0]<t-10000)buf.shift();big.textContent=Y.toFixed(1)+' %';recorder.add([Y],t);plot(c,[{label:'luminancia relativa',color:COLORS[3],pts:buf}])})}catch(e){fail(e)}
 }
@@ -328,7 +328,7 @@ const CAT=[
  ['Cinemática',[T('gforce','Medidor de Fuerza-G','🧭',()=>sensorView('gforce'),'acelerómetro (con gravedad)'),T('linacc','Acelerómetro Lineal','➡️',()=>sensorView('linacc'),'acelerómetro fusionado'),T('gyro','Giroscopio','🔄',()=>sensorView('gyro'),'giroscopio'),T('clino','Clinómetro','📐',clino,'orientación + acelerómetro'),T('protractor','Transportador','📏',protractor,'acelerómetro / táctil'),T('motionviz','Visualizador de Movimiento','⚫',motionviz,'acelerómetro'),T('video','Análisis de Video','🎞️',video,'archivo de video')]],
  ['Acústica',[T('soundmeter','Medidor de Sonido','🔊',L('soundView'),'micrófono'),T('pitchdet','Detector de Tono','🎵',L('pitchView'),'micrófono'),T('tonegen','Generador de Tono','🔈',L('tonegen'),'altavoz'),T('scope','Osciloscopio','〰️',L('scopeView'),'micrófono'),T('spectrum','Analizador de Espectro','📊',L('spectrumView'),'micrófono'),T('spectrogram','Espectrograma','🌈',L('spectrogramView'),'micrófono')]],
  ['Luz',[T('light','Sensor de Luz','☀️',lightView,'sensor de luz o cámara'),T('colordet','Detector de Color','💧',colordet,'cámara trasera'),T('colorgen','Generador de Color','🎨',colorgen,'pantalla'),T('proximeter','Proxímetro','⏱️',proximeter,'cámara (fotopuerta)'),T('strobe','Estroboscopio (beta)','⚡',strobe,'flash'),T('wifi','WiFi / Red','📶',wifi,'API de red')]],
- ['Magnetismo',[T('compass','Brújula','🧭',L('compass'),'orientación absoluta'),T('magnetometer','Magnetómetro','🧲',L('magnetometerView'),'magnetómetro'),T('magnaar','Magna-AR','🧊',L('magnaar'),'magnetómetro + cámara')]],
+ ['Magnetismo',[T('compass','Brújula','🧭',L('compass'),'orientación absoluta'),T('magnetometer','Magnetómetro','🧲',L('magnetometerView'),'magnetómetro')]],
  ['Otros',[T('barometer','Barómetro','🌡️',barometer,'modelo en línea / manual'),T('ruler','Regla','📏',ruler,'pantalla táctil'),T('gps','GPS','📍',gpsView,'GNSS'),T('temp','Temperatura del Sistema','🔋',temperature,'manual + batería')]],
  ['Combinación',[T('multi','Multi Registro','🔀',multi,'varios'),T('dual','Sensor Dual','➿',dual,'dos sensores'),T('coaster','Montaña Rusa','🎢',()=>combined('montana_rusa',['gforce','linacc','gyro','gps']),'G, aceleración, giro, GPS'),T('flight','Grabadora de avión','✈️',()=>combined('vuelo',['gps','gforce','gyro']),'GPS, G, giro')]],
  ['Plotting',[T('plotter','Gráfico de Datos Manuales','📈',plotter,'captura manual')]],
@@ -353,7 +353,7 @@ function showInfo(id){
 }
 function showSettings(){
   const opt=(label,key,opts)=>row(h('span',{style:'flex:1'},label),select(opts,String(settings[key]),v=>{settings[key]=key==='line'?+v:key==='awake'?v==='true':v;store.set('settings',settings);keepAwake();render();showSettings()}));
-  const id=current==='magnetometer'||current==='magnaar'?'mag':current;
+  const id=current==='magnetometer'?'mag':current;
   const cal=[];
   const sample=(src,secs,done)=>{const got=[];let stop=()=>{};toast(`Calibrando ${secs} s…`);openSource(src,v=>got.push(v)).then(st=>{stop=st.stop;setTimeout(()=>{stop();if(got.length<3)return toast('Sin datos suficientes.');done(got);saveCalib();toast('Calibración guardada')},secs*1000)}).catch(e=>toast(e.message))};
   const mean=(a,i)=>a.reduce((s,v)=>s+v[i],0)/a.length;

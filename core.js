@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='1.1.1', G0=9.80665;
+const VERSION='1.1.2', G0=9.80665;
 const $=s=>document.querySelector(s);
 function h(tag,props,...kids){
   const e=document.createElement(tag);

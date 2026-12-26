@@ -1,6 +1,7 @@
 'use strict';
 const hasMag=()=>'Magnetometer' in window;
-const FLAG_HELP='En Brave la dirección empieza con brave://flags y además hay que permitir los sensores de movimiento. Es una opción experimental: desactívala si algún sitio falla. La Brújula funciona sin ella.';
+/* Comprueba que el sensor entregue datos antes de dibujar la pantalla. */
+async function probe(id){try{(await openSource(id,()=>{},{hz:5})).stop();return true}catch(e){if(e.name==='AbortError')throw e;console.info(e.message);return false}}
 const fieldQuality=t=>t<25?['Campo débil para ser el terrestre: posible apantallamiento o calibración pendiente','#ffd43b']:t>65?['Campo mayor que el terrestre: imán, metal o corriente cerca','#ff6b6b']:['Dentro del rango terrestre (25–65 µT)','#81d98a'];
 const calText=()=>calib.magCal?`Calibrado · residuo ${calib.magCal.rms.toFixed(2)} µT · cobertura ${calib.magCal.coverage}/8`:'Sin calibrar en la app';
 function median(a){const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]}
@@ -31,6 +32,7 @@ function magCalibrate(){
 
 /* ---------- Magnetómetro ---------- */
 async function magnetometerView(){
+  if(!await probe('mag')){add(warn('No disponible en este navegador. Chrome todavía no permite leer el magnetómetro de forma fiable. La Brújula sí funciona.'),row(btn('Abrir Brújula',()=>location.hash='compass','on'),btn('Reintentar',render)));return}
   const cfg=pref('magview',{filter:'median',thr:5});
   const big=h('div',{className:'big'},'—'),q=h('div',{className:'note',style:'text-align:center'}),t=tiles(['x µT','y µT','z µT','Δ respecto a cero','Horizontal µT','Inclinación °','Ruido σ µT','Mín µT','Máx µT']),c=h('canvas',{className:'chart'}),cal=note(calText()),rate=note('');
   let zero=null,cur=null,acc=null,buf=[],hist=[],osc=null,gain=null;
@@ -58,7 +60,7 @@ async function magnetometerView(){
       big.textContent=tot.toFixed(1)+' µT';q.textContent=msg;q.style.color=col;t.set(0,fmt(x,1));t.set(1,fmt(y,1));t.set(2,fmt(z,1));t.set(6,fmt(s.sd,2));t.set(7,fmt(s.min,1));t.set(8,fmt(s.max,1));
       plot(c,['x','y','z','total'].map((n,i)=>({label:n,color:COLORS[i],pts:buf.map(r=>[r[0],r[i+1]])})).filter((_,i)=>settings.axis==='all'||['x','y','z','total'][i]===settings.axis));
       rate.textContent=`Tasa real: ${st.hz.toFixed(1)} Hz`});
-  }catch(e){fail(e);add(warn(FLAG_HELP))}
+  }catch(e){fail(e)}
 }
 
 /* ---------- Brújula ---------- */
@@ -68,7 +70,7 @@ async function compass(){
   const dec=h('input',{type:'number',step:'0.1',min:'-90',max:'90',value:String(cfg.dec),onchange:()=>{const v=+dec.value;cfg.dec=Number.isFinite(v)&&Math.abs(v)<=90?v:0;dec.value=cfg.dec;store.set('compass',cfg)}});
   const lock=btn('Fijar rumbo',()=>{cfg.target=cfg.target===null&&az!==null?Math.round(az):null;store.set('compass',cfg);paint()});
   const paint=()=>{lock.textContent=cfg.target===null?'Fijar rumbo':`Quitar rumbo ${cfg.target}°`;lock.classList.toggle('on',cfg.target!==null)};
-  add(big,c,sub,t.el,row(lock,hasMag()&&btn('Calibrar',magCalibrate)),row(ctl('Declinación (este +)',dec)),
+  add(big,c,sub,t.el,row(lock),row(ctl('Declinación (este +)',dec)),
     h('p',{className:'note'},'Norte verdadero = magnético + declinación. ',h('a',{href:'https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml',target:'_blank',rel:'noopener noreferrer'},'Calcula la de tu zona (NOAA)')));
   paint();
   let az=null,tl=[0,0],acc=null,sx=0,sy=0,init=false,hist=[],mag=NaN,incl=NaN,abs=true,source='';
@@ -77,7 +79,7 @@ async function compass(){
   const push=(a,now)=>{const r=a/DEG,k=init?.18:1;init=true;sx+=k*(Math.cos(r)-sx);sy+=k*(Math.sin(r)-sy);az=(Math.atan2(sy,sx)*DEG+360)%360;hist.push([now,a]);while(hist[0][0]<now-2000)hist.shift();recorder.add([az,(az+cfg.dec+360)%360,mag,incl,source],now)};
   openSource('tilt',v=>tl=v,{vector:v=>acc=acc?acc.map((p,i)=>p+.15*(v[i]-p)):v}).catch(()=>{});
   let own=false;
-  if(hasMag())try{const f=smoother(()=>'median');const st=await openSource('mag',(v,now)=>{const m=f(v.slice(0,3));mag=Math.hypot(...m);const hd=acc&&DSP.heading(m,acc);if(!hd)return;incl=hd.incl;source='magnetometro+acelerometro';push(hd.az,now)},{hz:30});watchdog(st);own=true}catch(e){if(e.name==='AbortError')throw e;console.warn(e)}
+  if(hasMag())try{const f=smoother(()=>'median');const st=await openSource('mag',(v,now)=>{const m=f(v.slice(0,3));mag=Math.hypot(...m);const hd=acc&&DSP.heading(m,acc);if(!hd)return;incl=hd.incl;source='magnetometro+acelerometro';push(hd.az,now)},{hz:30});watchdog(st);own=true;lock.after(btn('Calibrar',magCalibrate))}catch(e){if(e.name==='AbortError')throw e;console.warn(e)}
   if(!own)try{const st=await openSource('orient',(v,now,s)=>{abs=s.absolute;source=abs?'orientacion_absoluta':'orientacion_relativa';push(v[0],now)});watchdog(st)}catch(e){fail(e)}
   const card=['N','NE','E','SE','S','SO','O','NO'];
   frame(()=>{
@@ -97,19 +99,3 @@ async function compass(){
   });
 }
 
-/* ---------- Magna-AR ---------- */
-async function magnaar(){
-  const v=h('video'),c=h('canvas',{style:'position:absolute;inset:0;height:100%;background:none;margin:0'}),stage=h('div',{className:'stage'},v,c),info=h('div',{className:'big'},'—');v.style.margin='0';
-  let m=null,zero=null,trail=[];
-  const zeroBtn=btn('Restar fondo',()=>{zero=zero?null:m&&m.slice(0,3);trail=[];zeroBtn.classList.toggle('on',!!zero)});
-  add(info,stage,row(zeroBtn,btn('Calibrar',magCalibrate)),note('Restar fondo vale mientras no gires el teléfono. Flecha: componentes x, y. Círculo: componente z.'));
-  recorder.arm({name:'magna_ar',head:['x_uT','y_uT','z_uT','total_uT']});
-  try{await openCam(v)}catch(e){fail(e)}
-  const f=smoother(()=>'ema');
-  try{const st=await openSource('mag',(x,t)=>{const s=f(x.slice(0,3));m=[...s,Math.hypot(...s)];recorder.add(m,t)});watchdog(st)}catch(e){fail(e);add(warn(FLAG_HELP));return}
-  frame(()=>{if(!m)return;const [g,w,ht]=fit(c),[x,y,z]=zero?m.slice(0,3).map((a,i)=>a-zero[i]):m,tot=Math.hypot(x,y,z),cx=w/2,cy=ht/2,k=Math.min(w,ht)*.4/Math.max(zero?10:60,tot);
-    info.textContent=(zero?'Δ ':'')+tot.toFixed(1)+' µT';const X=cx+x*k,Y=cy-y*k,a=Math.atan2(Y-cy,X-cx),hue=Math.max(0,200-tot*2);
-    trail.push([X,Y]);if(trail.length>25)trail.shift();g.fillStyle=`hsl(${hue} 90% 60% / .35)`;trail.forEach(p=>g.fillRect(p[0]-2,p[1]-2,4,4));
-    g.strokeStyle=g.fillStyle=`hsl(${hue} 90% 60%)`;g.lineWidth=7;g.beginPath();g.moveTo(cx,cy);g.lineTo(X,Y);g.stroke();g.beginPath();g.moveTo(X+10*Math.cos(a),Y+10*Math.sin(a));g.lineTo(X+16*Math.cos(a+2.5),Y+16*Math.sin(a+2.5));g.lineTo(X+16*Math.cos(a-2.5),Y+16*Math.sin(a-2.5));g.fill();
-    g.beginPath();g.arc(cx,cy,8+Math.min(80,Math.abs(z)*k/3),0,7);g.lineWidth=2;g.stroke();g.fillText(z>0?'z sale de la pantalla':'z entra en la pantalla',8,16)});
-}
